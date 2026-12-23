@@ -7,7 +7,7 @@ import { AllServices, ServiceGrid } from '@/src/components/PublicSections';
 import { services } from '@/src/constants/services';
 import { specialties } from '@/src/constants/data';
 import RequestCallBackForm from '@/src/components/Reachus';
-import photo from '@/src/assets/editorial/practice.webp';
+import photo from '@/src/assets/Hero/1.webp';
 import Link from 'next/link';
 
 export const metadata = pageMetadata('/');
@@ -18,11 +18,11 @@ export default function HomePage() {
       <div className="wrap split">
         <div>
           <p className="eyebrow">Medical billing &amp; revenue cycle management</p>
-          <h1>More time for care.<br /><em>Less time chasing claims.</em></h1>
-          <p className="lead">MedocBills helps practices manage medical billing, from the first insurance check to the last unpaid claim.</p>
+          <h1>Medical billing support for your practice</h1>
+          <p className="lead">From checking coverage before a visit to following up on unpaid claims, choose the billing tasks you want MedocBills to handle with your team.</p>
           <div className="actions">
             <ConsultationLink />
-            <a className="text-link" href="#services">Explore services <ArrowRight size={18} aria-hidden /></a>
+            <Link className="text-link" href="/services">Explore services <ArrowRight size={18} aria-hidden /></Link>
           </div>
         </div>
         <div className="portrait">
@@ -30,12 +30,12 @@ export default function HomePage() {
         </div>
       </div>
     </header>
-    <section className="wrap block-space" id="services">
+    <section className="classic-services" id="services"><div className="wrap block-space">
       <div className="row">
-        <div><p className="eyebrow">Our services</p><h2>Where do claims get stuck?</h2></div>
+        <div><p className="eyebrow">Our services</p><h2>What we do</h2></div>
         <AllServices />
       </div>
-      <ServiceGrid items={services.slice(0, 6)} />
+      <ServiceGrid items={services.slice(0, 6)} /></div>
     </section>
     <PracticeSelector />
     <section className="tint">

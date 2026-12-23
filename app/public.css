@@ -201,3 +201,22 @@ html { scroll-padding-top: 98px }
 @media (prefers-reduced-motion: reduce) {
   .workspace *, .workspace *::before, .workspace *::after { animation: none !important; transition: none !important }
 }
+
+/* Classic practice identity */
+:root { --wash: #effcf9; --radius: 12px; --sea: #176874 }
+.public :is(h1,h2),.public .example p:last-child {
+  font-family: var(--font-poppins), sans-serif; font-weight: 600; line-height: 1.18; color: var(--color-primary)
+}
+.public h1 { font-size: clamp(34px,3.65vw,52px) }
+.public h2 { font-size: clamp(28px,3vw,42px) }
+.home-hero .portrait img { aspect-ratio: 5/4; border-radius: 12px; object-position: center }
+.home-hero .portrait::before { display: none }
+.classic-services { background: var(--color-secondary-dark) }
+.classic-services .row :is(h2,.eyebrow,a) { color: white }
+.classic-services .service-card { border: 0 }
+.classic-services .service-card span { margin-bottom: 16px }
+@media (prefers-reduced-motion: no-preference) {
+  .service-card { transition: transform .22s ease,background-color .22s ease }
+  .service-card:hover { transform: translateY(-4px) }
+}
+.public .callback h2 { color: white }

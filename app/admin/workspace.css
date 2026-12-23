@@ -43,3 +43,6 @@
   .workspace main > div:first-child { padding-top: 28px }
   .workspace main div.flex.justify-between { flex-wrap: wrap; gap: 10px }
 }
+.workspace :is(h1,h2) { font-family: var(--font-poppins),sans-serif; font-weight: 600; color: var(--color-primary) }
+.workspace header { border-top: 5px solid var(--color-secondary-dark) }
+.workspace nav a,.staff-actions > * { border-radius: 9px }
