@@ -3,6 +3,7 @@ import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
 import { CustomButton, Typography } from './layout';
 import { RequestFormData } from '../constants/schema';
+import { SITE_CONFIG } from '../constants/seo';
 import { services_reachus, states } from '../constants/data';
 
 const RequestCallBackForm = () => {
@@ -14,14 +15,13 @@ const RequestCallBackForm = () => {
     state: '',
     date: '',
     message: '',
-    notRobot: false,
   });
   const sendInquiry = useInquiry();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value, type, checked } = e.target as HTMLInputElement;
-    setFormData((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -41,7 +41,7 @@ const RequestCallBackForm = () => {
     try {
       await sendInquiry({ ...formData, preferredDate: formData.date });
       toast.success('Message sent successfully!', { className: 'bg-green-50 text-green-700 border-green-200' });
-      setFormData({ name: '', email: '', phone: '', service: '', state: '', date: '', message: '', notRobot: false });
+      setFormData({ name: '', email: '', phone: '', service: '', state: '', date: '', message: '' });
     } catch (submitError) {
       toast.error(submitError instanceof Error ? submitError.message : 'Unable to send your message.', { className: 'bg-red-50 text-red-700 border-red-200' });
     } finally {
@@ -53,9 +53,9 @@ const RequestCallBackForm = () => {
     <section aria-labelledby="request-callback-heading" className="min-h-screen bg-white font-sans text-gray-800 my-5">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
         {/* Left Side - Form */}
-        <div className="bg-brand-blue p-8 md:p-12 lg:p-16">
+        <div className="bg-secondary-dark p-6 md:p-12 lg:p-16">
           <Typography as="h2" id="request-callback-heading" variant="h1" className="text-white mb-10">
-            Request For A Call Back
+            Request a callback
           </Typography>
           <form aria-label="Contact us form" onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -68,7 +68,7 @@ const RequestCallBackForm = () => {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Name"
-                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus:outline-none"
+                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   required
                 />
               </div>
@@ -82,7 +82,7 @@ const RequestCallBackForm = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Email Address"
-                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus:outline-none"
+                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   required
                 />
               </div>
@@ -96,7 +96,7 @@ const RequestCallBackForm = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Phone No."
-                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus:outline-none"
+                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   required
                 />
               </div>
@@ -159,35 +159,18 @@ const RequestCallBackForm = () => {
                 onChange={handleChange}
                 rows={5}
                 placeholder="Message"
-                className="w-full bg-white border border-white rounded-md px-4 py-4 text-gray-800 placeholder-gray-500 focus:outline-none resize-none"
+                className="w-full bg-white border border-white rounded-md px-4 py-4 text-gray-800 placeholder-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white resize-none"
                 required
               />
-            </div>
-
-            {/* Simulated reCAPTCHA */}
-            <div role="group" aria-label="I'm not a robot checkbox" className="flex h-16 w-full items-center justify-between rounded border border-gray-300 bg-white p-2 shadow-sm sm:w-[300px]">
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="notRobot"
-                  name="notRobot"
-                  checked={formData.notRobot}
-                  onChange={handleChange}
-                  className="h-6 w-6 rounded-sm border-2 border-gray-300"
-                />
-                <label htmlFor="notRobot" className="text-sm text-gray-600">
-                  I&apos;m not a robot
-                </label>
-              </div>
             </div>
 
             <CustomButton
               type="submit"
               variant="outline"
               disabled={isSubmitting}
-              className="w-full text-brand-blue font-bold py-3 rounded-md hover:bg-gray-100"
+              className="w-full bg-white border-white text-primary font-bold py-3 rounded-md hover:bg-gray-100"
             >
-              {isSubmitting ? 'Sending...' : 'Submit Now'}
+              {isSubmitting ? 'Sending...' : 'Request a callback'}
             </CustomButton>
           </form>
         </div>
@@ -201,11 +184,11 @@ const RequestCallBackForm = () => {
           <div className="space-y-6 mb-8 text-lg">
             <p className="flex items-center gap-3">
               <span className="text-brand-blue text-2xl" aria-hidden="true">📞</span>
-              <span className="font-medium">(201) 371-3521</span>
+              <a href={SITE_CONFIG.contact.phoneE164} className="font-medium underline">{SITE_CONFIG.contact.phoneDisplay}</a>
             </p>
             <p className="flex items-center gap-3">
               <span className="text-brand-blue text-2xl" aria-hidden="true">✉️</span>
-              <span className="font-medium">info@medocbills.com</span>
+              <a href={`mailto:${SITE_CONFIG.contact.email}`} className="font-medium underline break-all">{SITE_CONFIG.contact.email}</a>
             </p>
             <p className="flex items-center gap-3">
               <span className="text-brand-blue text-2xl" aria-hidden="true">📍</span>

@@ -4,12 +4,12 @@ import { SITE_CONFIG } from "@/src/constants/seo";
 export const metadata: Metadata = {
   title: "Healthcare Systems - Medical Billing Services",
   description:
-    "MedocBills provides comprehensive medical billing services to healthcare systems, hospitals, and clinics nationwide. Trusted RCM solutions with end-to-end revenue cycle management.",
+    "Explore billing responsibilities across locations, from eligibility checks to denial follow-up and reporting. Request a consultation with MedocBills.",
   alternates: { canonical: `${SITE_CONFIG.url}/clients` },
   openGraph: {
     title: "Healthcare Systems - Medical Billing Services | MedocBills",
     description:
-      "MedocBills provides comprehensive medical billing services to healthcare systems, hospitals, and clinics nationwide. Trusted RCM solutions.",
+      "Explore billing responsibilities across locations, from eligibility checks to denial follow-up and reporting. Request a consultation with MedocBills.",
     url: `${SITE_CONFIG.url}/clients`,
     type: "website",
     images: [{ url: SITE_CONFIG.ogImage, alt: "MedocBills - Healthcare Systems" }],
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Healthcare Systems - Medical Billing Services | MedocBills",
-    description: "Trusted medical billing services for healthcare systems nationwide.",
+    description: "Explore billing responsibilities across locations, from eligibility checks to denial follow-up and reporting. Request a consultation with MedocBills.",
     images: [SITE_CONFIG.ogImage],
   },
 };

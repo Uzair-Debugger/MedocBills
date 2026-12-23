@@ -1,12 +1,13 @@
-﻿'use client';
+'use client';
+import { ConsultationLink } from '@/src/components/ConsultationLink';
 
 import React from 'react';
-import { pillars, stats, solutions } from '../../src/constants/data';
+import { pillars, solutions } from '../../src/constants/data';
 import { SITE_CONFIG, organizationSchema as orgSchema } from '../../src/constants/seo';
 import JsonLd from '../../src/components/JsonLd';
 import AnimatedSection from '../../src/components/AnimatedSection';
 import AnimatedCard from '../../src/components/AnimatedCard';
-import { Container, Typography, CustomButton } from '../../src/components/layout';
+import { Container, Typography } from '../../src/components/layout';
 import { mergeClass } from '../../src/utils/classUtils';
 import { sectionBase } from '../../src/theme/classes';
 import { IconFromData } from '../../src/helper/IconFromData';
@@ -42,7 +43,7 @@ export default function AboutUs() {
                 weight="bold"
                 className="mb-6 text-secondary text-center"
               >
-                About MEDOCBILLS LLC: Your Partner in Business Growth
+                About MedocBills
               </Typography>
               <Typography as="p" size="sm" className="leading-relaxed text-white/90">
                 MEDOCBILLS LLC is a premier provider of comprehensive business solutions, specializing in Business Process Outsourcing (BPO), expert healthcare revenue cycle management (RCM), and results-driven digital marketing services.
@@ -111,46 +112,6 @@ export default function AboutUs() {
                 </AnimatedCard>
               ))}
             </div>
-          </Container>
-        </section>
-
-        {/* Stats Section */}
-        <section
-          aria-labelledby="stats-heading"
-          className={mergeClass(sectionBase, 'bg-linear-to-br from-primary-deep via-primary-dark to-primary text-white')}
-        >
-          <Container className="max-w-6xl">
-            <AnimatedSection direction="up">
-              <Typography as="h2" id="stats-heading" variant="h3" weight="bold" align="center" className="mb-12 text-secondary">
-                What Sets Us Apart?
-              </Typography>
-            </AnimatedSection>
-
-            <div
-              className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12"
-              role="list"
-              aria-label="Company statistics"
-            >
-              {stats.map((stat, idx) => (
-                <AnimatedCard key={idx} direction="left" delay={idx * 100}>
-                  <div className="text-center" role="listitem">
-                    <Typography as="div" variant="h2" weight="bold" className="mb-2">
-                      {stat.number}
-                    </Typography>
-                    <Typography as="div" size="sm" className="opacity-80">
-                      {stat.label}
-                    </Typography>
-                    <span className="sr-only">{stat.description}</span>
-                  </div>
-                </AnimatedCard>
-              ))}
-            </div>
-
-            <AnimatedSection direction="up">
-              <Typography as="p" size="sm" align="center" className="text-white">
-                What works best for you? <a href="/contact" className="underline hover:text-secondary transition-colors">Explore More</a>
-              </Typography>
-            </AnimatedSection>
           </Container>
         </section>
 
@@ -223,14 +184,9 @@ export default function AboutUs() {
           <Container className="max-w-4xl text-center relative z-10">
             <AnimatedSection direction="up">
               <Typography as="h2" id="cta-heading" variant="h3" weight="bold" className="mb-8">
-                READY TO START YOUR PROJECT
+                Discuss your billing needs
               </Typography>
-              <CustomButton
-                className="bg-transparent border-2 border-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900"
-                aria-label="Start your project with MedocBills"
-              >
-                Let&apos;s Start Together →
-              </CustomButton>
+              <ConsultationLink className="bg-white text-primary hover:bg-teal-50" />
             </AnimatedSection>
 
             {/* Decorative elements */}
@@ -244,5 +200,3 @@ export default function AboutUs() {
     </>
   );
 }
-
-

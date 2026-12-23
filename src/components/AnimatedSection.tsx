@@ -14,10 +14,12 @@ const AnimatedSection = ({ children, delay = 0, direction = 'left', className = 
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => setIsVisible(true), delay);
+          observer.disconnect();
+          timer = setTimeout(() => setIsVisible(true), delay);
         }
       },
       { threshold: 0.1, rootMargin: '0px 0px -50px 0px' },
@@ -28,9 +30,8 @@ const AnimatedSection = ({ children, delay = 0, direction = 'left', className = 
     }
 
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      observer.disconnect();
+      clearTimeout(timer);
     };
   }, [delay]);
 

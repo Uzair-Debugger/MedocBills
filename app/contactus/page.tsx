@@ -5,7 +5,10 @@ import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
 import ContactUsPic from '../../src/assets/Hero/contactus.webp';
 import { Container, Typography, CustomButton } from '../../src/components/layout';
-import { SITE_CONFIG, localBusinessSchema } from '../../src/constants/seo';
+import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { services_reachus } from '@/src/constants/data';
+import { SITE_CONFIG } from '../../src/constants/seo';
 import JsonLd from '../../src/components/JsonLd';
 
 const contactWebPageSchema = {
@@ -17,6 +20,24 @@ const contactWebPageSchema = {
     url: `${SITE_CONFIG.url}/contactus`,
     inLanguage: 'en-US',
 };
+
+function ServiceField({ selected = '' }: { selected?: string }) {
+    return (
+        <div className="text-left">
+            <label htmlFor="service" className="mb-2 block text-sm font-semibold text-white">Service of interest (optional)</label>
+            <select key={selected} name="service" id="service" defaultValue={selected}
+                className="w-full rounded-xl bg-white px-4 py-3 text-slate-900">
+                <option value="">General inquiry</option>
+                {services_reachus.map(title => <option key={title}>{title}</option>)}
+            </select>
+        </div>
+    );
+}
+
+function SelectedService() {
+    const service = useSearchParams().get('service') ?? '';
+    return <ServiceField selected={services_reachus.includes(service) ? service : ''} />;
+}
 
 const ContactUs = () => {
     const [formData, setFormData] = useState({
@@ -71,6 +92,7 @@ const ContactUs = () => {
             await sendInquiry({
                 name: `${formData.firstName} ${formData.lastName}`,
                 email: formData.email,
+                service: String(new FormData(e.currentTarget).get('service') ?? ''),
                 phone: `${formData.countryCode} ${formData.phoneNo}`,
                 message: formData.message,
             });
@@ -119,7 +141,7 @@ const ContactUs = () => {
     ], []);
 
     return (
-        <>
+        <main>
             <section
                 aria-labelledby="contact-heading"
                 className="min-h-screen flex items-center justify-center bg-cover bg-center relative"
@@ -150,10 +172,10 @@ const ContactUs = () => {
                         </div>
 
                         <Typography as="h1" id="contact-heading" size="4xl" color="white" weight="bold" className="mb-2 text-center">
-                            Get in Touch
+                            Request a consultation
                         </Typography>
                         <Typography as="p" size="lg" color="white/90" className="max-w-2xl mx-auto text-center">
-                            Ready to optimize your medical billing? Contact our team of healthcare IT experts today.
+                            Tell us about your billing needs. Our team will follow up to discuss next steps.
                         </Typography>
                     </div>
 
@@ -250,6 +272,10 @@ const ContactUs = () => {
                                 </div>
                             </div>
 
+                            <Suspense fallback={<ServiceField />}>
+                                <SelectedService />
+                            </Suspense>
+
                             <div>
                                 <Typography as="label" htmlFor="message" size="sm" weight="semibold" color="white" className="block mb-2">
                                     Your Message <span aria-hidden="true">*</span>
@@ -330,9 +356,8 @@ const ContactUs = () => {
                 </Container>
             </section>
 
-            <JsonLd data={localBusinessSchema} />
             <JsonLd data={contactWebPageSchema} />
-        </>
+        </main>
     );
 };
 

@@ -33,7 +33,6 @@ export const metadata: Metadata = {
     "prior authorization",
     "denial management",
     "telehealth billing",
-    "HIPAA compliant billing",
     "medical billing company",
     "revenue cycle",
     "claims processing",
@@ -117,7 +116,7 @@ export default function RootLayout({
           <Footer />
           <JsonLd data={organizationSchema} />
           <JsonLd data={websiteSchema} />
-          <script src="https://ai-customer-support-agent-nine.vercel.app/chatbot.js" data-owner-id="usp_140281927985791494"></script>
+          <script async src="https://ai-customer-support-agent-nine.vercel.app/chatbot.js" data-owner-id="usp_140281927985791494"></script>
         </Providers>
       </body>
     </html>

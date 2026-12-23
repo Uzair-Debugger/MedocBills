@@ -8,13 +8,14 @@ import { navItems } from '../constants/data';
 import { SITE_CONFIG } from '../constants/seo';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CustomButton } from './layout/CustomButton';
+import { ConsultationLink } from '@/src/components/ConsultationLink';
 import { Icon } from '../utils/lazy-icons';
 import { mergeClass } from '../utils/classUtils';
 import { useSession, signOut } from 'next-auth/react';
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const { data: session, status } = useSession();
@@ -22,7 +23,7 @@ const Navbar = () => {
   // Close mobile menu on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node)) {
+      if (!toggleRef.current?.contains(event.target as Node) && mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node)) {
         setMenuOpen(false);
       }
     };
@@ -33,17 +34,20 @@ const Navbar = () => {
   // Close menu on Esc
   useEffect(() => {
     const handleEsc = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key === 'Escape' && menuOpen) {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     document.addEventListener('keydown', handleEsc);
     return () => document.removeEventListener('keydown', handleEsc);
-  }, []);
+  }, [menuOpen]);
 
   return (
     <header className="sticky top-0 z-50">
       {/* Top info bar */}
-      <nav aria-label="top navigation" className="flex bg-blue-500 text-white justify-between text-sm px-5 py-1">
-        <div className="flex gap-7">
+      <nav aria-label="top navigation" className="flex bg-secondary-dark text-white justify-between text-sm px-5 py-1">
+        <div className="flex flex-wrap gap-2 sm:gap-7">
           <a href="mailto:info@medocbills.com" className="flex items-center gap-1 text-[11px]">
             <Icon name="Mail" width={20} /> info@medocbills.com
           </a>
@@ -115,7 +119,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop menu */}
-        <div className="hidden min-[1150px]:flex items-center gap-10">
+        <div className="hidden min-[1150px]:flex items-center gap-6">
           <ul className="flex gap-5">
             {navItems.map((item) => (
               <li key={item.path}>
@@ -132,16 +136,13 @@ const Navbar = () => {
             ))}
           </ul>
 
-          <Link href="/contactus">
-            <CustomButton variant="primary">
-              Free Consultation
-            </CustomButton>
-          </Link>
+          <ConsultationLink />
         </div>
 
         {/* Mobile toggle */}
         <button
           type="button"
+          ref={toggleRef}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -155,8 +156,9 @@ const Navbar = () => {
         <div
           ref={mobileMenuRef}
           id="mobile-menu"
+          inert={!menuOpen}
           className={mergeClass(
-            'min-[1150px]:hidden absolute top-full left-0 w-full bg-white shadow-md transition-transform duration-300 ease-in-out',
+            'min-[1150px]:hidden absolute top-full left-0 max-h-[75dvh] overflow-y-auto w-full bg-white shadow-md transition-transform duration-300 ease-in-out',
             menuOpen ? 'translate-y-0 opacity-100' : '-translate-y-5 opacity-0 pointer-events-none'
           )}
         >
@@ -177,11 +179,7 @@ const Navbar = () => {
             ))}
           </ul>
 
-          <Link href="/contactus">
-            <CustomButton variant="primary" className="w-full flex justify-center items-center gap-2 px-4 py-2">
-              Free Consultation <Icon name="ArrowRight" size={16} />
-            </CustomButton>
-          </Link>
+          <ConsultationLink className="w-full" onClick={() => setMenuOpen(false)} />
 
           <div className="flex flex-col gap-3 border-t border-gray-200 p-4">
             {status === "authenticated" && session?.user ? (

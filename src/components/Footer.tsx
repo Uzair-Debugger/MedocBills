@@ -132,7 +132,7 @@ export default function Footer() {
               <div>
                 <label htmlFor="footer-message" className="sr-only">Message</label>
                 <p className="text-sm text-gray-800">Business inquiries only. Do not include patient or claim details.</p>
-              <textarea
+                <textarea
                   id="footer-message"
                   placeholder="Message"
                   value={message}
