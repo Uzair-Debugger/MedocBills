@@ -7,7 +7,7 @@ import { env } from "@/src/lib/env";
 import bcrypt from "bcryptjs";
 
 export const authOptions: NextAuthOptions = {
-  theme: { colorScheme: "light", brandColor: "#793330", buttonText: "#ffffff" },
+  theme: { colorScheme: "light", brandColor: "#8B1538", buttonText: "#ffffff" },
   providers: [
     GithubProvider({
       clientId: env.GITHUB_ID,

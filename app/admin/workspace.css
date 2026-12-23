@@ -27,12 +27,12 @@
 .workspace main :is(button.bg-primary,button.bg-secondary-accent) { background: var(--color-primary); color: white; border-radius: 40px; min-height: 44px; padding-inline: 20px; flex-shrink: 0 }
 .workspace main :is(button.bg-primary,button.bg-secondary-accent):hover { background: var(--color-primary-dark) }
 .workspace main button[aria-label^="Refresh"] { padding: 12px; background: var(--wash); border-radius: 50% }
-.workspace :is(select,input,textarea) { border-color: #ab988b; background: white }
+.workspace :is(select,input,textarea) { border-color: #769491; background: white }
 .workspace thead { background: var(--wash) }
 .workspace td { overflow-wrap: anywhere; max-width: 28ch }
 .workspace tbody tr:hover { background: var(--ivory) }
 .workspace dialog { margin: auto; background: transparent; overflow: visible; width: min(42rem, 100% - 28px) }
-.workspace dialog::backdrop { background: #30191066; backdrop-filter: blur(4px) }
+.workspace dialog::backdrop { background: #102a3666; backdrop-filter: blur(4px) }
 .workspace .admin-intro svg { display: inline; margin-right: 6px }
 @media(max-width:760px) {
   .workspace header .row { gap: 8px; padding-block: 16px }

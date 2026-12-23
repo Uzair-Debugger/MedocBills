@@ -7,7 +7,7 @@ import { AllServices, ServiceGrid } from '@/src/components/PublicSections';
 import { services } from '@/src/constants/services';
 import { specialties } from '@/src/constants/data';
 import RequestCallBackForm from '@/src/components/Reachus';
-import photo from '@/src/assets/editorial/consultation.webp';
+import photo from '@/src/assets/editorial/practice.webp';
 import Link from 'next/link';
 
 export const metadata = pageMetadata('/');
@@ -15,32 +15,33 @@ export const metadata = pageMetadata('/');
 export default function HomePage() {
   return <main className="public">
     <header className="home-hero">
-      <div className="split">
-        <div className="hero-copy">
-          <p className="eyebrow">Medical billing for practices</p>
-          <h1>Your patients.<br />Your practice.<br /><em>Our billing team.</em></h1>
-          <p className="lead">Let’s decide which tasks stay with your staff and where MedocBills can help, from the first coverage check to the final payment.</p>
+      <div className="wrap split">
+        <div>
+          <p className="eyebrow">Medical billing &amp; revenue cycle management</p>
+          <h1>More time for care.<br /><em>Less time chasing claims.</em></h1>
+          <p className="lead">MedocBills helps practices manage medical billing, from the first insurance check to the last unpaid claim.</p>
           <div className="actions">
-            <ConsultationLink label="Talk about your practice" />
+            <ConsultationLink />
+            <a className="text-link" href="#services">Explore services <ArrowRight size={18} aria-hidden /></a>
           </div>
         </div>
         <div className="portrait">
-          <Image alt="" src={photo} priority sizes="(min-width: 900px) 48vw, 100vw" />
+          <Image alt="" src={photo} priority sizes="(min-width: 1280px) 575px, (min-width: 900px) 46vw, 100vw" />
         </div>
       </div>
     </header>
-    <PracticeSelector />
-    <section className="wrap block-space directory" id="services">
+    <section className="wrap block-space" id="services">
       <div className="row">
         <div><p className="eyebrow">Our services</p><h2>Where do claims get stuck?</h2></div>
         <AllServices />
       </div>
       <ServiceGrid items={services.slice(0, 6)} />
     </section>
+    <PracticeSelector />
     <section className="tint">
       <div className="wrap block-space split">
         <div>
-          <p className="eyebrow">Practice specialties</p>
+          <p className="eyebrow">Who we help</p>
           <h2>Billing support for your specialty</h2>
           <p className="lead">A surgical group and an independent office may need different help with documentation, authorizations and follow-up. Start with your practice’s workflow.</p>
           <Link className="text-link" href="/clients">See how teams divide the work <ArrowRight size={18} aria-hidden /></Link>

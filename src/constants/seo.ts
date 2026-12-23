@@ -21,9 +21,9 @@ export const SITE_CONFIG = {
     },
   },
   colors: {
-    primary: "#793330",
-    primaryDark: "#602421",
-    secondary: "#873e39",
+    primary: "#8B1538",
+    primaryDark: "#6B0F28",
+    secondary: "#1B7C8C",
   },
   social: {
     facebook: "https://www.facebook.com/medocbills",

@@ -1,22 +1,22 @@
 ﻿@import "tailwindcss";
 
 :root {
-  --color-primary: #793330;
-  --color-primary-dark: #602421;
+  --color-primary: #8B1538;
+  --color-primary-dark: #6B0F28;
   --color-secondary-light: rgba(82, 165, 178, 0.814);
-  --color-secondary: #873e39;
-  --color-secondary-dark: #743633;
-  --color-secondary-accent: #843f39;
-  --color-secondary-hover: #632523;
-  --color-primary-deep: #462c2e;
+  --color-secondary: #1B7C8C;
+  --color-secondary-dark: #176874;
+  --color-secondary-accent: #19717f;
+  --color-secondary-hover: #157A89;
+  --color-primary-deep: #4B0A1C;
   --color-accent-red: #ff014d;
   --color-cyan-accent: #00ACC1;
   --color-soft-pink: #fde2e2;
   --color-brand-blue: #00a7e1;
   --color-google-blue: #4285f4;
   --color-text-dark: #2c3e50;
-  --color-cyan-light: #f4eae0;
-  --color-primary-medium: #9f4c44;
+  --color-cyan-light: #E0F7FA;
+  --color-primary-medium: #ad204a;
   --color-teal-brand: #00a99d;
   --color-primary-rgb: 139, 21, 56;
   --color-secondary-rgb: 27, 124, 140;
@@ -40,7 +40,7 @@
   --color-teal-50: #f0fdfa;
   --color-cyan-50: #ecfeff;
   --color-c_green: #10b981;
-  --color-maroon: #793330;
+  --color-maroon: #8B1538;
 }
 
 @theme inline {
