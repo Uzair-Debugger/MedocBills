@@ -1,4 +1,5 @@
 import { useState, ChangeEvent, FormEvent } from 'react';
+import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
 import { CustomButton, Typography } from './layout';
 import { RequestFormData } from '../constants/schema';
@@ -15,6 +16,7 @@ const RequestCallBackForm = () => {
     message: '',
     notRobot: false,
   });
+  const sendInquiry = useInquiry();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -37,13 +39,7 @@ const RequestCallBackForm = () => {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, preferredDate: formData.date }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
+      await sendInquiry({ ...formData, preferredDate: formData.date });
       toast.success('Message sent successfully!', { className: 'bg-green-50 text-green-700 border-green-200' });
       setFormData({ name: '', email: '', phone: '', service: '', state: '', date: '', message: '', notRobot: false });
     } catch (submitError) {
@@ -58,7 +54,7 @@ const RequestCallBackForm = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
         {/* Left Side - Form */}
         <div className="bg-brand-blue p-8 md:p-12 lg:p-16">
-          <Typography as="h1" id="request-callback-heading" variant="h1" className="text-white mb-10">
+          <Typography as="h2" id="request-callback-heading" variant="h1" className="text-white mb-10">
             Request For A Call Back
           </Typography>
           <form aria-label="Contact us form" onSubmit={handleSubmit} className="space-y-6">
@@ -140,7 +136,7 @@ const RequestCallBackForm = () => {
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="date" className="sr-only">Preferred Date</label>
+                <label htmlFor="date" className="block text-white">Preferred callback date (subject to confirmation)</label>
                 <input
                   id="date"
                   name="date"
@@ -155,6 +151,7 @@ const RequestCallBackForm = () => {
 
             <div className="flex flex-col">
               <label htmlFor="message" className="sr-only">Message</label>
+              <p className="text-sm text-white">Business inquiries only. Do not include patient or claim details.</p>
               <textarea
                 id="message"
                 name="message"

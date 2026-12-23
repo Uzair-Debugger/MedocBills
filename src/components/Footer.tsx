@@ -1,6 +1,7 @@
 ﻿'use client';
 import Image from 'next/image';
 import { useState, useCallback, ChangeEvent, FormEvent } from 'react';
+import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
 import logo from '../assets/logo.webp';
@@ -13,6 +14,7 @@ export default function Footer() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
 
+  const sendInquiry = useInquiry();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = useCallback(async (e: FormEvent) => {
@@ -27,13 +29,7 @@ export default function Footer() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'Footer inquiry', email, message }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
+      await sendInquiry({ name: 'Footer inquiry', email, message });
       toast.success('Message sent successfully!', { className: 'bg-green-50 text-green-700 border-green-200' });
       setEmail('');
       setMessage('');
@@ -42,7 +38,7 @@ export default function Footer() {
     } finally {
       setIsSubmitting(false);
     }
-  }, [email, message]);
+  }, [email, message, sendInquiry]);
 
   return (
     <footer className="bg-soft-pink text-black py-12">
@@ -121,9 +117,9 @@ export default function Footer() {
 
             <form onSubmit={handleSubmit} className="space-y-4 mb-6">
               <div>
-                <label htmlFor="email" className="sr-only">Email</label>
+                <label htmlFor="footer-email" className="sr-only">Email</label>
                 <input
-                  id="email"
+                  id="footer-email"
                   type="email"
                   placeholder="Your Email"
                   value={email}
@@ -134,9 +130,10 @@ export default function Footer() {
               </div>
 
               <div>
-                <label htmlFor="message" className="sr-only">Message</label>
-                <textarea
-                  id="message"
+                <label htmlFor="footer-message" className="sr-only">Message</label>
+                <p className="text-sm text-gray-800">Business inquiries only. Do not include patient or claim details.</p>
+              <textarea
+                  id="footer-message"
                   placeholder="Message"
                   value={message}
                   onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setMessage(e.target.value)}

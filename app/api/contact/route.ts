@@ -20,14 +20,40 @@ export async function POST(request: Request) {
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) return Response.json({ error: parsed.error.issues[0]?.message ?? 'Please provide valid contact information.' }, { status: 400 });
 
-  const admin = await prisma.admin.findFirst({ orderBy: { id: 'asc' }, select: { id: true, email: true } });
-  const inquiry = serviceInquiryEmail(parsed.data);
-  const delivery = await sendEmail({ adminId: admin?.id, recipient: admin?.email ?? env.ADMIN_EMAIL, ...inquiry, template: 'service_inquiry' });
-  const confirmation = serviceInquiryConfirmation(parsed.data.name);
-  await sendEmail({ adminId: admin?.id, recipient: parsed.data.email, ...confirmation, template: 'service_inquiry_confirmation' });
+  const key = request.headers.get('Idempotency-Key');
+  if (key !== null && !z.uuid().safeParse(key).success) {
+    return Response.json({ error: 'Invalid inquiry identifier.' }, { status: 400 });
+  }
 
-  if (delivery.status !== EmailStatus.SENT) {
-    return Response.json({ error: 'We could not send your inquiry right now. Please try again or email us directly.' }, { status: 503 });
+  const unavailable = () => Response.json({
+    error: 'We could not confirm your inquiry. Please try again or email us directly.',
+  }, { status: 503 });
+
+  let adminId: number | undefined;
+  try {
+    const admin = await prisma.admin.findFirst({ orderBy: { id: 'asc' }, select: { id: true, email: true } });
+    adminId = admin?.id;
+    const delivery = await sendEmail({
+      adminId, recipient: admin?.email ?? env.ADMIN_EMAIL,
+      ...serviceInquiryEmail(parsed.data), template: 'service_inquiry',
+      idempotencyKey: key ? `inquiry/${key}` : undefined,
+    });
+    if (delivery.status !== EmailStatus.SENT) return unavailable();
+  } catch {
+    console.error('Inquiry handoff could not be confirmed.');
+    return unavailable();
+  }
+
+  // A secondary email failure must not ask the visitor to resubmit an accepted lead.
+  try {
+    const receipt = await sendEmail({
+      adminId, recipient: parsed.data.email,
+      ...serviceInquiryConfirmation(parsed.data.name), template: 'service_inquiry_confirmation',
+      idempotencyKey: key ? `receipt/${key}` : undefined,
+    });
+    if (receipt.status !== EmailStatus.SENT) console.warn('Inquiry receipt was not sent.');
+  } catch {
+    console.warn('Inquiry receipt could not be confirmed.');
   }
 
   return Response.json({ message: 'Your inquiry was sent successfully.' }, { status: 201 });

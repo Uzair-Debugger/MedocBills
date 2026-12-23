@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import React, { useState, useMemo, useCallback } from 'react';
+import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
 import ContactUsPic from '../../src/assets/Hero/contactus.webp';
 import { Container, Typography, CustomButton } from '../../src/components/layout';
@@ -27,6 +28,7 @@ const ContactUs = () => {
         message: '',
     });
 
+    const sendInquiry = useInquiry();
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -66,18 +68,12 @@ const ContactUs = () => {
 
         setIsSubmitting(true);
         try {
-            const response = await fetch('/api/contact', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: `${formData.firstName} ${formData.lastName}`,
-                    email: formData.email,
-                    phone: `${formData.countryCode} ${formData.phoneNo}`,
-                    message: formData.message,
-                }),
+            await sendInquiry({
+                name: `${formData.firstName} ${formData.lastName}`,
+                email: formData.email,
+                phone: `${formData.countryCode} ${formData.phoneNo}`,
+                message: formData.message,
             });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
             toast.success('Thank you! We will contact you shortly.', {
                 className: 'bg-green-50 text-green-700 border-green-200',
             });
@@ -259,6 +255,7 @@ const ContactUs = () => {
                                     Your Message <span aria-hidden="true">*</span>
                                     <span className="sr-only">required</span>
                                 </Typography>
+                                <p className="text-sm text-white">Business inquiries only. Do not include patient or claim details.</p>
                                 <textarea
                                     required
                                     aria-required="true"
