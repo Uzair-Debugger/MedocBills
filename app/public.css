@@ -219,4 +219,4 @@ html { scroll-padding-top: 98px }
   .service-card { transition: transform .22s ease,background-color .22s ease }
   .service-card:hover { transform: translateY(-4px) }
 }
-.public .callback h2 { color: white }
+#request-callback-heading { color: white }
