@@ -59,10 +59,10 @@ export default function ApplicationsPage() {
     return (
         <main className="min-h-screen bg-gray-50">
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-                <section className="rounded-2xl bg-primary px-6 py-8 text-white shadow-lg sm:px-8">
-                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-100">Recruitment workspace</p>
+                <section className="admin-intro">
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] ">Recruitment workspace</p>
                     <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Applications</h1>
-                    <p className="mt-2 text-sm leading-6 text-white/80">Review candidates who applied to your job listings.</p>
+                    <p className="mt-2 text-sm leading-6 ">Review candidates who applied to your job listings.</p>
                 </section>
 
                 <div className="mt-8 flex items-center justify-between">
@@ -71,7 +71,7 @@ export default function ApplicationsPage() {
                 </div>
 
                 {isLoading ? <div className="mt-5 h-64 animate-pulse rounded-xl bg-white shadow-sm" aria-label="Loading applications" /> : error ? <div role="alert" className="mt-5 rounded-xl border border-red-100 bg-red-50 p-6 text-sm text-red-700">{error}</div> : applications.length === 0 ? <div className="mt-5 rounded-xl border border-dashed border-secondary/30 bg-white p-12 text-center text-sm text-gray-500">No applications have been submitted yet.</div> : (
-                    <div className="mt-5 overflow-x-auto rounded-xl bg-white shadow-sm">
+                    <div role="region" tabIndex={0} aria-label="Application records" className="mt-5 overflow-x-auto rounded-xl bg-white shadow-sm">
                         <table className="w-full min-w-195 text-left text-sm">
                             <thead className="border-b border-gray-100 bg-gray-50 text-xs uppercase tracking-wide text-gray-500"><tr><th className="px-5 py-4">Candidate</th><th className="px-5 py-4">Position</th><th className="px-5 py-4">Contact</th><th className="px-5 py-4">Documents</th><th className="px-5 py-4">Status</th></tr></thead>
                             <tbody className="divide-y divide-gray-100">{applications.map(application => <tr key={application.id} className="align-top hover:bg-gray-50/70">

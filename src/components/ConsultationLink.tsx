@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { mergeClass } from '../utils/classUtils';
 
 type Props = {
+  label?: string;
   service?: string;
   className?: string;
   onClick?: () => void;
 };
 
-export function ConsultationLink({ service, className, onClick }: Props) {
+export function ConsultationLink({ service, className, onClick, label = 'Request a consultation' }: Props) {
   return (
     <Link
       href={service ? { pathname: '/contactus', query: { service } } : '/contactus'}
@@ -18,7 +19,7 @@ export function ConsultationLink({ service, className, onClick }: Props) {
         className
       )}
     >
-      Request a consultation <ArrowUpRight size={18} aria-hidden />
+      {label} <ArrowUpRight size={18} aria-hidden />
     </Link>
   );
 }

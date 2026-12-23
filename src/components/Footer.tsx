@@ -107,9 +107,9 @@ export default function Footer() {
               <a key={name} className="capitalize" href={url}>{name}</a>)}
           </div>
           {status === 'authenticated' ? <div className="flex gap-4">
-            <Link href="/admin">Dashboard</Link>
+            <a href="/admin">Dashboard</a>
             <button type="button" onClick={() => signOut({ callbackUrl: '/' })}>Sign out</button>
-          </div> : <Link href="/api/auth/signin">Admin sign in</Link>}
+          </div> : <Link prefetch={false} href="/api/auth/signin">Admin sign in</Link>}
         </div>
       </div>
     </footer>

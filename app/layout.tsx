@@ -6,7 +6,7 @@ import Navbar from "../src/components/Navbar";
 import Footer from "../src/components/Footer";
 import JsonLd from "../src/components/JsonLd";
 import { SITE_CONFIG, organizationSchema, websiteSchema } from "../src/constants/seo";
-import Providers from "./providers";
+import Providers, { PublicOnly } from "./providers";
 
 const serif = Source_Serif_4({
   subsets: ['latin'], style: ['normal', 'italic'], variable: '--editorial', display: 'swap',
@@ -54,14 +54,16 @@ export default function RootLayout({
       <body className="min-h-screen bg-white text-black font-poppins">
         <Providers>
           <a className="skip" href="#content">Skip to content</a>
-          <Navbar />
+          <PublicOnly><Navbar /></PublicOnly>
           <div id="content" tabIndex={-1}>
             {children}
           </div>
-          <Footer />
-          <JsonLd data={organizationSchema} />
-          <JsonLd data={websiteSchema} />
-          <script async src="https://ai-customer-support-agent-nine.vercel.app/chatbot.js" data-owner-id="usp_140281927985791494"></script>
+          <PublicOnly>
+            <Footer />
+            <JsonLd data={organizationSchema} />
+            <JsonLd data={websiteSchema} />
+            <script async src="https://ai-customer-support-agent-nine.vercel.app/chatbot.js" data-owner-id="usp_140281927985791494"></script>
+          </PublicOnly>
         </Providers>
       </body>
     </html>

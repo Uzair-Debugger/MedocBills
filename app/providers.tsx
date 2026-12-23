@@ -35,3 +35,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     </SessionProvider>
   );
 }
+export function PublicOnly({ children }: { children: React.ReactNode }) {
+  return usePathname().startsWith('/admin') ? null : children;
+}

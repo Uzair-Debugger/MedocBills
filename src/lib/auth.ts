@@ -7,6 +7,7 @@ import { env } from "@/src/lib/env";
 import bcrypt from "bcryptjs";
 
 export const authOptions: NextAuthOptions = {
+  theme: { colorScheme: "light", brandColor: "#793330", buttonText: "#ffffff" },
   providers: [
     GithubProvider({
       clientId: env.GITHUB_ID,
@@ -15,8 +16,8 @@ export const authOptions: NextAuthOptions = {
     CredentialsProvider({
       name: "Admin Login",
       credentials: {
-        email: { label: "Email", type: "email", placeholder: "admin@gmail.com" },
-        password: { label: "Passoword", type: "password", placeholder: "password123" }
+        email: { label: "Email", type: "email", placeholder: "Email address" },
+        password: { label: "Password", type: "password", placeholder: "Enter your password" }
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {

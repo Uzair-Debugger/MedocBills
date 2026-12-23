@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import { CustomButton } from '@/src/components/layout';
 
@@ -49,15 +49,22 @@ export default function JobPost({ onClose, onCreated, job }: JobPostProps) {
     }
   }
 
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current;
+    element?.showModal();
+    return () => element?.close();
+  }, []);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/45 p-4 backdrop-blur-sm">
+    <dialog ref={dialog} aria-labelledby="job-editor-title" onCancel={onClose}>
       <div className="max-h-[min(760px,calc(100vh-2rem))] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
         <div className="flex items-start justify-between border-b border-gray-100 px-6 py-5 sm:px-8">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
               {job ? 'Edit listing' : 'New listing'}
             </p>
-            <h2 className="mt-1 text-2xl font-bold text-gray-900">
+            <h2 id="job-editor-title" className="mt-1 text-2xl font-bold text-gray-900">
               {job ? 'Edit job post' : 'Create a job post'}
             </h2>
             <p className="mt-1 text-sm text-gray-500">
@@ -133,6 +140,6 @@ export default function JobPost({ onClose, onCreated, job }: JobPostProps) {
           </div>
         </form>
       </div>
-    </div>
+    </dialog>
   );
 }
