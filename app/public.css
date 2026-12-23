@@ -201,3 +201,33 @@ html { scroll-padding-top: 98px }
 @media (prefers-reduced-motion: reduce) {
   .workspace *, .workspace *::before, .workspace *::after { animation: none !important; transition: none !important }
 }
+
+/* Claim workflow */
+:root { --ink: #091e39; --wash: #edf5fa; --copy: #395570; --sea: #096961; --radius: 14px }
+.public :is(h1,h2),.public .example p:last-child { font-family: var(--font-poppins),sans-serif; font-weight: 600; line-height: 1.13 }
+.public h1 { font-size: clamp(35px,4vw,62px) }
+.public h2 { font-size: clamp(28px,3vw,44px) }
+.mast,.home-hero { background: var(--ink); color: white; border-bottom: 1px solid #ffffff26 }
+.mast .brand svg,.mast .brand span span,.mast .desktop-links > a:is(:hover,[aria-current]),.mast button:hover,.mast .call:hover,.home-hero :is(em,.eyebrow) { color: #6fe6d9 }
+.mast .consult,.home-hero .consult { background: #6fe6d9; color: var(--ink); padding-inline: 17px }
+.mast .consult:hover,.home-hero .consult:hover { background: #a3f4ec; color: var(--ink) }
+#catalog,#mobile-menu { color: var(--ink) }
+.home-hero h1 { font-size: clamp(36px,4.85vw,76px); letter-spacing: -.055em }
+.home-hero em { font-weight: inherit; font-style: normal }
+.home-hero .lead { color: #c0d3e4 }
+.claim-board { background: white; color: var(--ink); padding: clamp(16px,2.5vw,36px); border-radius: 20px; box-shadow: 0 22px 52px #0003 }
+.claim-board .row { gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 16px }
+.claim-board h2 { font-size: clamp(17px,1.6vw,23px) }
+.claim-board small { background: var(--wash); color: var(--copy); border-radius: 24px; padding: 4px 10px; font-size: 12px }
+.claim-step { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; text-align: left; font-size: clamp(14px,1.15vw,17px); font-weight: 600 }
+.claim-step span { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--wash); font-size: 13px }
+.claim-step svg { margin-left: auto; flex: none; color: var(--copy) }
+.claim-step:is(:hover,[aria-pressed=true]),.claim-step[aria-pressed=true] svg { color: var(--sea) }
+.claim-step[aria-pressed=true] span { background: var(--sea); color: white }
+#claim-action { background: #e9f8f5; color: #184c53; padding: 16px; border-radius: 12px; font-size: 14px; min-height: 132px; margin-top: 8px }
+#claim-action p { margin-top: 4px }
+@media (prefers-reduced-motion: no-preference) {
+  #claim-action > div { animation: reveal-copy .24s ease-out }
+  .claim-step[aria-pressed=true] svg { animation: turn-icon .28s ease-out }
+  .claim-step span { transition: background .2s,color .2s }
+}

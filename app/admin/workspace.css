@@ -43,3 +43,10 @@
   .workspace main > div:first-child { padding-top: 28px }
   .workspace main div.flex.justify-between { flex-wrap: wrap; gap: 10px }
 }
+.workspace :is(h1,h2) { font-family: var(--font-poppins),sans-serif; font-weight: 600 }
+.workspace header { background: var(--ink); color: white }
+.workspace header .brand svg,.workspace header .brand span span { color: #6fe6d9 }
+.workspace nav a,.staff-actions > * { border-radius: 9px }
+.workspace nav a:hover,.workspace .staff-actions a:hover { color: var(--ink) }
+.workspace nav a[aria-current],.workspace .staff-actions button { background: #6fe6d9; color: var(--ink) }
+.workspace .staff-actions button:hover { background: #a3f4ec }

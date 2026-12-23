@@ -7,9 +7,9 @@ export function GET() {
   return new ImageResponse(
     <div style={{
       display: 'flex', flexDirection: 'column', width: '100%', height: '100%',
-      background: '#eff7f5', color: '#112f35', padding: 86, borderBottom: '22px solid #8B1538',
+      background: '#edf5fa', color: '#091e39', padding: 86, borderBottom: '22px solid #096961',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', fontSize: 52, color: '#8B1538' }}>
+      <div style={{ display: 'flex', alignItems: 'center', fontSize: 52, color: '#096961' }}>
         <HeartPulse size={66} style={{ marginRight: 18 }} />MedocBills
       </div>
       <div style={{ display: 'flex', fontSize: 82, letterSpacing: -3, marginTop: 78 }}>Medical billing and</div>

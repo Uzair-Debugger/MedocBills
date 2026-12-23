@@ -21,8 +21,8 @@ export const SITE_CONFIG = {
     },
   },
   colors: {
-    primary: "#8B1538",
-    primaryDark: "#6B0F28",
+    primary: "#096961",
+    primaryDark: "#06514b",
     secondary: "#1B7C8C",
   },
   social: {
