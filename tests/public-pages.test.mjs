@@ -1,0 +1,71 @@
+// Start the local production build, then run:
+// PORT=3000 node --import tsx --test tests/public-pages.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { pages } from '../src/lib/metadata.ts';
+import { services, servicePath } from '../src/constants/services.ts';
+import { SITE_CONFIG } from '../src/constants/seo.ts';
+
+const local = 'http://127.0.0.1:' + Number(process.env.PORT ?? 3000);
+const paths = [...Object.keys(pages), ...services.map(servicePath)];
+const absolute = path => new URL(path, SITE_CONFIG.url).href;
+
+async function get(path) {
+  const response = await fetch(local + path, { redirect: 'manual' });
+  assert.equal(response.status, 200, path);
+  assert.doesNotMatch(response.headers.get('x-robots-tag') ?? '', /noindex/i);
+  return response.text();
+}
+
+test('sitemap, rendering resources, social image and unknown service', async () => {
+  const sitemap = await get('/sitemap.xml');
+  const entries = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+  assert.equal(new Set(entries).size, entries.length);
+  for (const path of paths) assert.ok(entries.includes(absolute(path)), path);
+  assert.doesNotMatch(await get('/robots.txt'), /disallow:\s*\/_next/i);
+  assert.equal((await fetch(local + '/services/unknown-service')).status, 404);
+  const card = await fetch(local + '/social-card');
+  assert.equal(card.status, 200);
+  assert.match(card.headers.get('content-type'), /^image\/png/);
+});
+
+test('server-rendered landing pages and inquiry paths', async () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  const linked = new Set();
+  for (const path of paths) {
+    const html = await get(path);
+    assert.equal(html.match(/<main\b/g)?.length, 1, path);
+    assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && !titles.has(title), path);
+    assert.ok(description && !descriptions.has(description), path);
+    titles.add(title);
+    descriptions.add(description);
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    const social = html.match(/property="og:url" content="([^"]+)"/)?.[1];
+    assert.equal(new URL(canonical).href, absolute(path));
+    assert.equal(new URL(social).href, absolute(path));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), path);
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1]));
+    assert.equal(schemas.filter(item => item['@type'] === 'Organization').length, 1);
+    const links = [...html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)]
+      .map(match => new URL(match[1].replaceAll('&amp;', '&'), SITE_CONFIG.url));
+    for (const link of links) {
+      if (link.pathname.startsWith('/api/') || /^\/career\/\d+$/.test(link.pathname)) continue;
+      assert.ok(paths.includes(link.pathname), path + ' links to ' + link.pathname);
+      linked.add(link.pathname);
+    }
+    const service = services.find(entry => servicePath(entry) === path);
+    if (service) {
+      assert.equal(schemas.find(item => item['@type'] === 'Service')?.url, absolute(path));
+      assert.equal(schemas.find(item => item['@type'] === 'BreadcrumbList')?.itemListElement.at(-1).item, absolute(path));
+      assert.ok(links.some(link => link.pathname === '/contactus' && link.searchParams.get('service') === service.title), path);
+      for (const slug of service.related) assert.ok(links.some(link => link.pathname === '/services/' + slug), slug);
+    }
+  }
+  assert.deepEqual(linked, new Set(paths));
+});
