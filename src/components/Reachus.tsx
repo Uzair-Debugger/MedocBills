@@ -1,3 +1,5 @@
+"use client";
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
@@ -50,17 +52,17 @@ const RequestCallBackForm = () => {
   };
 
   return (
-    <section aria-labelledby="request-callback-heading" className="min-h-screen bg-white font-sans text-gray-800 my-5">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+    <section aria-labelledby="request-callback-heading" className="wrap block-space callback">
+      <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-2xl">
         {/* Left Side - Form */}
-        <div className="bg-secondary-dark p-6 md:p-12 lg:p-16">
+        <div className="bg-secondary-dark p-6 md:p-10">
           <Typography as="h2" id="request-callback-heading" variant="h1" className="text-white mb-10">
             Request a callback
           </Typography>
           <form aria-label="Contact us form" onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="flex flex-col">
-                <label htmlFor="name" className="sr-only">Name</label>
+                <label htmlFor="name" className="text-white text-sm mb-2">Name</label>
                 <input
                   id="name"
                   name="name"
@@ -74,7 +76,7 @@ const RequestCallBackForm = () => {
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="email" className="sr-only">Email Address</label>
+                <label htmlFor="email" className="text-white text-sm mb-2">Email Address</label>
                 <input
                   id="email"
                   name="email"
@@ -88,7 +90,7 @@ const RequestCallBackForm = () => {
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="phone" className="sr-only">Phone Number</label>
+                <label htmlFor="phone" className="text-white text-sm mb-2">Phone Number</label>
                 <input
                   id="phone"
                   name="phone"
@@ -102,7 +104,7 @@ const RequestCallBackForm = () => {
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="service" className="sr-only">Service</label>
+                <label htmlFor="service" className="text-white text-sm mb-2">Service</label>
                 <select
                   id="service"
                   name="service"
@@ -119,7 +121,7 @@ const RequestCallBackForm = () => {
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="state" className="sr-only">State</label>
+                <label htmlFor="state" className="text-white text-sm mb-2">State</label>
                 <select
                   id="state"
                   name="state"
@@ -150,7 +152,7 @@ const RequestCallBackForm = () => {
             </div>
 
             <div className="flex flex-col">
-              <label htmlFor="message" className="sr-only">Message</label>
+              <label htmlFor="message" className="text-white text-sm mb-2">Message</label>
               <p className="text-sm text-white">Business inquiries only. Do not include patient or claim details.</p>
               <textarea
                 id="message"
@@ -175,23 +177,23 @@ const RequestCallBackForm = () => {
           </form>
         </div>
 
-        {/* Right Side - Reach Us + Map */}
-        <div className="bg-white p-8 md:p-12 flex flex-col">
-          <h2 className="text-3xl font-bold text-text-dark mb-8 underline decoration-brand-blue decoration-4 underline-offset-8">
-            Reach Us
+        {/* Right Side - Contact MedocBills + Map */}
+        <div className="tint p-6 md:p-10 flex flex-col">
+          <h2 className="mb-8">
+            Contact MedocBills
           </h2>
 
-          <div className="space-y-6 mb-8 text-lg">
+          <div className="space-y-5 mb-8">
             <p className="flex items-center gap-3">
-              <span className="text-brand-blue text-2xl" aria-hidden="true">📞</span>
+              <Phone size={20} aria-hidden className="shrink-0 text-secondary-dark" />
               <a href={SITE_CONFIG.contact.phoneE164} className="font-medium underline">{SITE_CONFIG.contact.phoneDisplay}</a>
             </p>
             <p className="flex items-center gap-3">
-              <span className="text-brand-blue text-2xl" aria-hidden="true">✉️</span>
+              <Mail size={20} aria-hidden className="shrink-0 text-secondary-dark" />
               <a href={`mailto:${SITE_CONFIG.contact.email}`} className="font-medium underline break-all">{SITE_CONFIG.contact.email}</a>
             </p>
             <p className="flex items-center gap-3">
-              <span className="text-brand-blue text-2xl" aria-hidden="true">📍</span>
+              <MapPin size={20} aria-hidden className="shrink-0 text-secondary-dark" />
               <span className="font-medium">
                 835 Wilshire Blvd, Ste 500 #513, Los Angeles, CA 90017
               </span>
@@ -199,7 +201,7 @@ const RequestCallBackForm = () => {
           </div>
 
           {/* Google Map - lazy loaded */}
-          <div className="flex-1 min-h-96 rounded-lg overflow-hidden shadow-lg">
+          <div className="flex-1 min-h-64 rounded-lg overflow-hidden shadow-lg">
             <iframe
               title="MedocBills Office Location"
               src="https://maps.google.com/maps?width=100%25&height=450&hl=en&q=835%20Wilshire%20Blvd%20Ste%20500%20%23513%20Los%20Angeles%20CA%2090017&t=&z=15&ie=UTF8&iwloc=B&output=embed"

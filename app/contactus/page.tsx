@@ -3,8 +3,8 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
-import ContactUsPic from '../../src/assets/Hero/contactus.webp';
-import { Container, Typography, CustomButton } from '../../src/components/layout';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { Typography, CustomButton } from '../../src/components/layout';
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { services_reachus } from '@/src/constants/data';
@@ -24,7 +24,7 @@ const contactWebPageSchema = {
 function ServiceField({ selected = '' }: { selected?: string }) {
     return (
         <div className="text-left">
-            <label htmlFor="service" className="mb-2 block text-sm font-semibold text-white">Service of interest (optional)</label>
+            <label htmlFor="service" className="mb-2 block text-sm font-semibold text-slate-800">Service of interest (optional)</label>
             <select key={selected} name="service" id="service" defaultValue={selected}
                 className="w-full rounded-xl bg-white px-4 py-3 text-slate-900">
                 <option value="">General inquiry</option>
@@ -96,7 +96,7 @@ const ContactUs = () => {
                 phone: `${formData.countryCode} ${formData.phoneNo}`,
                 message: formData.message,
             });
-            toast.success('Thank you! We will contact you shortly.', {
+            toast.success('Thank you. Your inquiry has been sent.', {
                 className: 'bg-green-50 text-green-700 border-green-200',
             });
             setFormData({
@@ -133,7 +133,7 @@ const ContactUs = () => {
         },
         {
             icon: 'location',
-            label: 'Visit Us',
+            label: 'Mailing address',
             value: SITE_CONFIG.contact.address.full,
             href: null,
             ariaLabel: 'Our office location'
@@ -141,49 +141,31 @@ const ContactUs = () => {
     ], []);
 
     return (
-        <main>
-            <section
-                aria-labelledby="contact-heading"
-                className="min-h-screen flex items-center justify-center bg-cover bg-center relative"
-                style={{ backgroundImage: `url(${ContactUsPic.src})` }}
-            >
-
-                <div className="absolute inset-0 bg-linear-to-br from-primary/90 to-secondary/90" aria-hidden="true"></div>
-
-                <Container className="relative z-10 flex flex-col items-center justify-center py-16 text-center w-full">
-                    <div className="mb-8">
-                        <div className="flex justify-center mb-4">
-                            <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center">
-                                <svg
-                                    className="w-8 h-8 text-white"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2v10a2 2 0 002 2z"
-                                    />
-                                </svg>
-                            </div>
-                        </div>
-
-                        <Typography as="h1" id="contact-heading" size="4xl" color="white" weight="bold" className="mb-2 text-center">
-                            Request a consultation
-                        </Typography>
-                        <Typography as="p" size="lg" color="white/90" className="max-w-2xl mx-auto text-center">
-                            Tell us about your billing needs. Our team will follow up to discuss next steps.
-                        </Typography>
-                    </div>
-
-                    <Container className="w-full md:w-[600px] py-6 px-3">
+        <main className="public tint">
+            <div className="wrap block-space contact-layout">
+                <section>
+                    <p className="eyebrow">Get in touch</p>
+                    <h1>Request a consultation</h1>
+                    <p className="lead">Tell us where your billing team needs support. We’ll follow up to discuss the work and arrange a conversation.</p>
+                    <ul className="contact-list">
+                        {contactInfo.map(info => {
+                            const Icon = info.icon === 'phone' ? Phone : info.icon === 'mail' ? Mail : MapPin;
+                            return <li key={info.label}>
+                                <Icon aria-hidden size={20} />
+                                <div><strong>{info.label}</strong>
+                                    {info.href ? <a href={info.href}>{info.value}</a> : info.value}
+                                </div>
+                            </li>;
+                        })}
+                    </ul>
+                </section>
+                <section className="form-sheet">
+                    <h2>Practice inquiry</h2>
+                    <p className="mb-6 mt-2 text-sm">Required fields are marked with an asterisk (*).</p>
                         <form
                             onSubmit={handleSubmit}
                             className="space-y-6"
-                            noValidate
+
                             aria-label="Contact form"
                         >
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -197,7 +179,7 @@ const ContactUs = () => {
                                             htmlFor={field.name}
                                             size="sm"
                                             weight="semibold"
-                                            color="white"
+                                            color="gray"
                                             className="block mb-2"
                                         >
                                             {field.label} <span aria-hidden="true">*</span>
@@ -220,7 +202,7 @@ const ContactUs = () => {
                             </div>
 
                             <div>
-                                <Typography as="label" htmlFor="email" size="sm" weight="semibold" color="white" className="block mb-2 rounded-md">
+                                <Typography as="label" htmlFor="email" size="sm" weight="semibold" color="gray" className="block mb-2 rounded-md">
                                     Email Address <span aria-hidden="true">*</span>
                                     <span className="sr-only">required</span>
                                 </Typography>
@@ -239,7 +221,7 @@ const ContactUs = () => {
                             </div>
 
                             <div>
-                                <Typography as="label" htmlFor="phoneNo" size="sm" weight="semibold" color="white" className="block mb-2">
+                                <Typography as="label" htmlFor="phoneNo" size="sm" weight="semibold" color="gray" className="block mb-2">
                                     Phone Number <span aria-hidden="true">*</span>
                                     <span className="sr-only">required</span>
                                 </Typography>
@@ -277,11 +259,11 @@ const ContactUs = () => {
                             </Suspense>
 
                             <div>
-                                <Typography as="label" htmlFor="message" size="sm" weight="semibold" color="white" className="block mb-2">
+                                <Typography as="label" htmlFor="message" size="sm" weight="semibold" color="gray" className="block mb-2">
                                     Your Message <span aria-hidden="true">*</span>
                                     <span className="sr-only">required</span>
                                 </Typography>
-                                <p className="text-sm text-white">Business inquiries only. Do not include patient or claim details.</p>
+                                <p className="text-sm text-slate-800">Business inquiries only. Do not include patient or claim details.</p>
                                 <textarea
                                     required
                                     aria-required="true"
@@ -304,58 +286,8 @@ const ContactUs = () => {
                                 {isSubmitting ? 'Sending...' : 'Send Message'}
                             </CustomButton>
                         </form>
-
-                        <Container
-                            className="mt-10 pt-8 border-t border-white/30 grid grid-cols-1 md:grid-cols-3 gap-6 text-white text-center"
-                            aria-label="Contact information"
-                        >
-                            {contactInfo.map((info, idx) => (
-                                <div key={idx} className="flex flex-col items-center">
-                                    <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-3">
-                                        <svg
-                                            className="w-6 h-6"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                            aria-hidden="true"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d={
-                                                    info.icon === 'phone'
-                                                        ? 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z'
-                                                        : info.icon === 'mail'
-                                                            ? 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2v10a2 2 0 002 2z'
-                                                            : 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z'
-                                                }
-                                            />
-                                        </svg>
-                                    </div>
-                                    <Typography as="p" size="base" weight="semibold" className="mb-1">
-                                        {info.label}
-                                    </Typography>
-                                    {info.href ? (
-                                        <a
-                                            href={info.href}
-                                            className="text-white/80 hover:text-white transition-colors text-sm focus:outline-none focus:ring-2 focus:ring-white rounded-lg px-2 py-1"
-                                            aria-label={info.ariaLabel}
-                                        >
-                                            {info.value}
-                                        </a>
-                                    ) : (
-                                        <Typography as="p" size="sm" color="white/80">
-                                            {info.value}
-                                        </Typography>
-                                    )}
-                                </div>
-                            ))}
-                        </Container>
-                    </Container>
-                </Container>
-            </section>
-
+                </section>
+            </div>
             <JsonLd data={contactWebPageSchema} />
         </main>
     );

@@ -1,7 +1,7 @@
-import Link from 'next/link';
+import { Closing, Intro } from '@/src/components/PublicSections';
 import { ConsultationLink } from '@/src/components/ConsultationLink';
-import { Container } from '@/src/components/layout/Container';
-import { SITE_CONFIG } from '@/src/constants/seo';
+import Link from 'next/link';
+import photo from '@/src/assets/editorial/practice.webp';
 
 const workflow = [
   ['Before the visit', 'Check eligibility, benefits and authorization requirements. Agree on who will contact the payer when coverage information is incomplete.'],
@@ -11,48 +11,32 @@ const workflow = [
 ];
 
 export default function ClientsPage() {
-  const { phoneE164, phoneDisplay, email } = SITE_CONFIG.contact;
-  return (
-    <main>
-      <section className="bg-teal-50/60 py-16">
-        <Container>
-          <h1 className="max-w-3xl text-4xl font-semibold leading-tight text-primary sm:text-5xl">
-            Medical billing for healthcare systems and clinics
-          </h1>
-          <p className="my-6 max-w-2xl text-lg leading-relaxed text-slate-700">
-            When several locations share billing work, a missed handoff can leave a claim unresolved.
-            Talk with MedocBills about where claims get delayed and which tasks your team wants to keep in-house.
-          </p>
-          <ConsultationLink service="Revenue Cycle Management" />
-        </Container>
-      </section>
-      <Container className="py-14">
-        <h2 className="text-3xl font-semibold text-primary">Who handles each step?</h2>
-        <p className="mt-4 text-slate-700">Use this example workflow to plan the division of work across your locations.</p>
-        <ol className="my-8 grid gap-5 md:grid-cols-2">
-          {workflow.map(([stage, task], index) => (
-            <li key={stage} className="rounded-xl border border-teal-900/15 p-6">
-              <h3 className="mb-3 text-xl font-semibold text-secondary-dark">{index + 1}. {stage}</h3>
-              <p className="leading-relaxed text-slate-700">{task}</p>
-            </li>
-          ))}
+  return <main className="public">
+    <Intro label="Who we help" title="Billing for practices, clinics and healthcare systems"
+      text="A single office and a network of locations face different billing decisions. Start by deciding what your team wants to keep in-house."
+      photo={photo}>
+      <ConsultationLink service="Revenue Cycle Management" />
+    </Intro>
+    <section className="wrap block-space">
+      <h2>Find a starting point</h2>
+      <div className="columns">
+        <div><h3>Independent practices</h3><p>If your front desk is juggling check-in and claim follow-up, start with the tasks that interrupt appointments.</p>
+          <Link href="/services/eligibility-verification" className="text-link">Benefits verification →</Link></div>
+        <div><h3>Specialty clinics</h3><p>Map the procedures that require records or authorization and decide who will follow up before a visit.</p>
+          <Link href="/services/prior-authorization" className="text-link">Prior authorization →</Link></div>
+        <div><h3>Healthcare systems</h3><p>Compare unresolved balances by location and agree on a shared process for exceptions and escalations.</p>
+          <Link href="/services/revenue-cycle-management" className="text-link">Revenue cycle management →</Link></div>
+      </div>
+    </section>
+    <section className="tint">
+      <div className="wrap block-space split">
+        <div><p className="eyebrow">Example workflow</p><h2>Who handles each step?</h2>
+        <p className="lead">Use this example to plan how work moves between your office and a billing partner.</p></div>
+        <ol className="steps">
+          {workflow.map(([stage, task]) => <li key={stage}><strong>{stage}</strong>{task}</li>)}
         </ol>
-        <Link href="/services" className="text-secondary-dark underline">Compare billing services</Link>
-      </Container>
-      <section className="bg-primary-deep py-12 text-white">
-        <Container>
-          <h2 className="text-3xl font-semibold">Plan your consultation</h2>
-          <p className="my-5 max-w-2xl">
-            Tell us which billing system you use, how your locations share work and where you need help.
-            Please leave out patient and claim details.
-          </p>
-          <ConsultationLink service="Revenue Cycle Management" className="bg-white text-primary hover:bg-teal-50" />
-          <div className="mt-6 flex flex-wrap gap-5">
-            <a href={phoneE164} className="underline">{phoneDisplay}</a>
-            <a href={`mailto:${email}`} className="break-all underline">{email}</a>
-          </div>
-        </Container>
-      </section>
-    </main>
-  );
+      </div>
+    </section>
+    <Closing service="Revenue Cycle Management" />
+  </main>;
 }
