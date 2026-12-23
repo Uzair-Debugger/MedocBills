@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import type { ApplicationJob } from '@/src/types/types';
 
@@ -15,6 +15,14 @@ const inputClassName =
 
 export default function ApplicationForm({ job, onClose, inline = false }: ApplicationFormProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const modal = useRef<HTMLDialogElement>(null);
+    useEffect(() => {
+        const dialog = modal.current;
+        if (!dialog) return;
+        dialog.showModal();
+        return () => dialog.close();
+    }, [inline]);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -47,16 +55,15 @@ export default function ApplicationForm({ job, onClose, inline = false }: Applic
         }
     }
 
-    return (
-        <div className={inline ? '' : 'fixed inset-0 z-50 flex items-center justify-center bg-gray-950/45 p-4 backdrop-blur-sm'}>
-            <div className={inline ? 'w-full' : 'max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl'}>
+    const content = (
+            <div className="w-full">
                 <div className="flex items-start justify-between border-b border-gray-100 px-6 py-5 sm:px-8">
                     <div>
                         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">Job application</p>
-                        <h2 className="mt-1 text-2xl font-bold text-gray-900">{job.title}</h2>
+                        <h2 id="application-title" className="mt-1 text-2xl font-bold text-gray-900">{job.title}</h2>
                         <p className="mt-1 text-sm text-gray-500">Share your details and CV with our hiring team.</p>
                     </div>
-                    {!inline && <button type="button" onClick={() => onClose?.()} aria-label="Close application form" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-2xl leading-none text-gray-400 transition hover:bg-gray-100 hover:text-gray-700">&times;</button>}
+                    {!inline && <button type="button" onClick={() => onClose?.()} aria-label="Close application form" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-2xl leading-none text-gray-700 transition hover:bg-gray-100 hover:text-gray-700">&times;</button>}
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-5 px-6 py-6 sm:px-8">
@@ -94,6 +101,13 @@ export default function ApplicationForm({ job, onClose, inline = false }: Applic
                     </div>
                 </form>
             </div>
-        </div>
+    );
+
+    if (inline) return content;
+    return (
+        <dialog ref={modal} onCancel={onClose} aria-labelledby="application-title"
+            className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl backdrop:bg-gray-950/50">
+            {content}
+        </dialog>
     );
 }

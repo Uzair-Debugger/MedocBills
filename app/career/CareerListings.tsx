@@ -147,9 +147,9 @@ export default function CareerListings() {
           <p className="mt-2 text-sm text-gray-600" aria-live="polite">
             Showing {filteredJobs.length} of {openJobs.length} open {openJobs.length === 1 ? 'position' : 'positions'}.
           </p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="list" aria-label="Available job positions">
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredJobs.map(job => (
-              <article id={`job-${job.id}`} key={job.id} role="listitem" className="rounded-lg border-2 border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary hover:shadow-lg">
+              <article id={`job-${job.id}`} key={job.id} className="rounded-lg border-2 border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary hover:shadow-lg">
                 <Link href={`/career/${job.id}`} className="group block rounded-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
                   <Typography as="h3" variant="h5" weight="bold" color="primary-dark" className="mb-2 group-hover:text-primary">{job.title}</Typography>
                   <Typography as="p" size="sm" className="mb-4 text-secondary">{job.company_name}</Typography>
