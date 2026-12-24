@@ -110,3 +110,13 @@ test('public origin and theme icons match the production site', async () => {
     assert.match(response.headers.get('content-type'), /^image\//);
   }
 });
+
+test('support and maps stay on demand and the brand uses responsive images', async () => {
+  const html = await get('/');
+  assert.doesNotMatch(html, /<script[^>]+src="[^"]*chatbot\.js"/);
+  assert.doesNotMatch(html, /<iframe[^>]+src="[^"]*maps\.google/);
+  assert.match(html, /aria-label="Open support chat"/);
+  assert.match(html, /aria-controls="support-panel"/);
+  assert.match(html, /href="https:\/\/www\.google\.com\/maps\/dir\//);
+  assert.match(html, /<img[^>]+alt="MedocBills[^>]+srcSet="[^"]*w=440/i);
+});

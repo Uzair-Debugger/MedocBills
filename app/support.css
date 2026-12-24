@@ -1,0 +1,36 @@
+#support-panel :is(header,footer,form), .support-launch {
+  display: flex; align-items: center; gap: 10px;
+}
+.support-launch, #support-panel button {
+  background: var(--color-primary); color: white; border-radius: 12px;
+  cursor: pointer; padding: 12px; min-height: 44px;
+}
+.support-launch {
+  position: fixed; bottom: max(20px,env(safe-area-inset-bottom)); right: 20px; z-index: 45;
+  justify-content: center; width: 54px; height: 54px; border-radius: 50%; box-shadow: 0 4px 18px #38252536;
+}
+.support-launch:hover, #support-panel button:hover { background: var(--color-primary-dark) }
+.support-launch:focus-visible, #support-panel :focus-visible {
+  outline: 3px solid var(--sea); outline-offset: 3px; box-shadow: 0 0 0 3px white;
+}
+#support-panel {
+  position: fixed; inset: auto 16px 16px auto; margin: 0; padding: 20px;
+  width: min(386px,100vw - 32px); max-height: calc(100dvh - 32px);
+  border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--paper);
+  font: 14px/1.55 var(--font-poppins), sans-serif; overflow: auto; overscroll-behavior: contain;
+}
+#support-panel[open] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px }
+#support-panel::backdrop { background: #38252555 }
+#support-panel :is(header,footer) { justify-content: space-between; flex-wrap: wrap }
+#support-panel h2 { font: 500 24px/1.2 var(--editorial), serif; overflow-wrap: anywhere }
+#support-panel header button { background: var(--wash); color: var(--ink); padding: 10px }
+#support-panel [role=status]:empty { display: none }
+#support-panel [role=log] { height: min(32dvh,260px); overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap }
+#support-panel [role=log] p { padding: 12px; background: var(--wash); border-radius: 12px; margin: 0 18px 10px 0 }
+#support-panel [role=log] p:nth-child(even) { margin-inline: 18px 0; background: var(--ink); color: white }
+#support-panel input { min-width: 0; flex: 1; border: 1px solid var(--copy); border-radius: 10px; padding: 10px; font-size: 16px }
+#support-panel a { text-decoration: underline; color: var(--sea); padding-block: 6px }
+#support-panel button:disabled { opacity: .65; cursor: wait }
+@media (prefers-reduced-motion: no-preference) {
+  #support-panel[open] { animation: enter-section .2s ease-out }
+}

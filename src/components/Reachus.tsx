@@ -1,5 +1,5 @@
 "use client";
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone, MapPinned } from 'lucide-react';
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
@@ -9,6 +9,7 @@ import { SITE_CONFIG } from '../constants/seo';
 import { services_reachus, states } from '../constants/data';
 
 const RequestCallBackForm = () => {
+  const [showMap, setShowMap] = useState(false);
   const [formData, setFormData] = useState<RequestFormData>({
     name: '',
     email: '',
@@ -195,23 +196,28 @@ const RequestCallBackForm = () => {
             <p className="flex items-center gap-3">
               <MapPin size={20} aria-hidden className="shrink-0 text-secondary-dark" />
               <span className="font-medium">
-                835 Wilshire Blvd, Ste 500 #513, Los Angeles, CA 90017
+                {SITE_CONFIG.contact.address.full}
               </span>
             </p>
           </div>
 
-          {/* Google Map - lazy loaded */}
-          <div className="flex-1 min-h-64 rounded-lg overflow-hidden shadow-lg">
-            <iframe
-              title="MedocBills Office Location"
-              src="https://maps.google.com/maps?width=100%25&height=450&hl=en&q=835%20Wilshire%20Blvd%20Ste%20500%20%23513%20Los%20Angeles%20CA%2090017&t=&z=15&ie=UTF8&iwloc=B&output=embed"
-              width="100%"
-              height="100%"
-              loading="lazy"
-              frameBorder={0}
-              scrolling="no"
-              className="border-0"
-            />
+          <div className="flex flex-wrap items-center gap-4">
+            <button type="button" className="consult inline-flex items-center gap-2"
+              aria-controls="office-map" aria-expanded={showMap} onClick={() => setShowMap(value => !value)}>
+              <MapPinned size={20} aria-hidden /> {showMap ? 'Hide map' : 'Load Google Map'}
+            </button>
+            <a className="text-link" target="_blank" rel="noopener noreferrer"
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE_CONFIG.contact.address.full)}`}>
+              Get directions ↗
+            </a>
+          </div>
+          <div id="office-map" hidden={!showMap} className="mt-4 overflow-hidden rounded-xl">
+            {showMap && <iframe
+              title="MedocBills office location"
+              src={`https://maps.google.com/maps?hl=en&q=${encodeURIComponent(SITE_CONFIG.contact.address.full)}&z=15&output=embed`}
+              referrerPolicy="no-referrer"
+              width="100%" height="260"
+            />}
           </div>
         </div>
       </div>
