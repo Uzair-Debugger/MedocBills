@@ -45,7 +45,11 @@ export default function HomePage() {
           <p className="lead">A surgical group and an independent office may need different help with documentation, authorizations and follow-up. Start with your practice’s workflow.</p>
           <Link className="text-link" href="/clients">See how teams divide the work <ArrowRight size={18} aria-hidden /></Link>
         </div>
-        <ul className="specialties">{specialties.map(item => <li key={item.title}>{item.title}</li>)}</ul>
+        <ul className="specialties">{specialties.map(item => <li key={item.title}>
+          {item.title === 'Pain Management'
+            ? <Link href="/specialties/pain-management" className="underline underline-offset-4">{item.title} →</Link>
+            : item.title}
+        </li>)}</ul>
       </div>
     </section>
     <RequestCallBackForm />

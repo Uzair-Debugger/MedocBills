@@ -85,3 +85,14 @@ test('practice guides have matching article data, breadcrumbs and service links'
   }
   assert.equal((await fetch(local + '/guides/unknown')).status, 404);
 });
+
+test('specialty checklist and quote paths remain reachable from relevant pages', async () => {
+  const specialty = '/specialties/pain-management';
+  assert.ok((await get('/')).includes('href="' + specialty + '"'));
+  const checklist = await get(specialty);
+  for (const slug of ['prior-authorization', 'medical-coding', 'denial-management']) {
+    assert.ok(checklist.includes('href="/services/' + slug + '"'));
+  }
+  assert.match(await get('/services'), /href="\/contactus"[^>]*>Request a billing quote/);
+  assert.match(await get('/contactus'), /approximate monthly claim volume/);
+});

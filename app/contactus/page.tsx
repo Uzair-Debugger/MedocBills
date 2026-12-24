@@ -145,8 +145,8 @@ const ContactUs = () => {
             <div className="wrap block-space contact-layout">
                 <section>
                     <p className="eyebrow">Get in touch</p>
-                    <h1>Request a consultation</h1>
-                    <p className="lead">Tell us where your billing team needs support. We’ll follow up to discuss the work and arrange a conversation.</p>
+                    <h1>Request a quote or consultation</h1>
+                    <p className="lead">For a medical billing quote, tell us your specialty, approximate monthly claim volume and which tasks you want to outsource. If you’re unsure, start with a billing question.</p>
                     <ul className="contact-list">
                         {contactInfo.map(info => {
                             const Icon = info.icon === 'phone' ? Phone : info.icon === 'mail' ? Mail : MapPin;
@@ -263,12 +263,12 @@ const ContactUs = () => {
                                     Your Message <span aria-hidden="true">*</span>
                                     <span className="sr-only">required</span>
                                 </Typography>
-                                <p className="text-sm text-slate-800">Business inquiries only. Do not include patient or claim details.</p>
+                                <p id="message-guidance" className="text-sm text-slate-800">Business inquiries only. Do not include patient or claim details.</p>
                                 <textarea
                                     required
                                     aria-required="true"
                                     onChange={handleChange}
-                                    id="message"
+                                    id="message" aria-describedby="message-guidance"
                                     name="message"
                                     rows={5}
                                     value={formData.message}
