@@ -1,3 +1,5 @@
+const origin = "https://www.medocbills.com";
+
 export const SITE_CONFIG = {
   name: "MedocBills",
   displayName: "MEDOCBILLS LLC",
@@ -5,7 +7,7 @@ export const SITE_CONFIG = {
     "MedocBills offers professional medical billing services, claim management, and healthcare revenue solutions. Simplify your billing process with our expert team.",
   shortDescription:
     "Professional medical billing services, claim management, and healthcare revenue solutions.",
-  url: "https://www.medocbills.com",
+  url: origin,
   contact: {
     phone: "+1 201-371-3521",
     phoneE164: "tel:+12013713521",
@@ -32,8 +34,8 @@ export const SITE_CONFIG = {
     twitter: "https://twitter.com/medocbills",
     youtube: "https://www.youtube.com/@medocbills",
   },
-  logo: "https://www.medocbills.com/logo.png",
-  ogImage: "https://www.medocbills.com/social-card",
+  logo: origin + "/logo.png",
+  ogImage: origin + "/social-card",
   locale: "en_US",
   language: "en",
 } as const;

@@ -96,3 +96,17 @@ test('specialty checklist and quote paths remain reachable from relevant pages',
   assert.match(await get('/services'), /href="\/contactus"[^>]*>Request a billing quote/);
   assert.match(await get('/contactus'), /approximate monthly claim volume/);
 });
+
+test('public origin and theme icons match the production site', async () => {
+  assert.equal(SITE_CONFIG.url, 'https://www.medocbills.com');
+  assert.ok((await get('/robots.txt')).includes('Sitemap: ' + absolute('/sitemap.xml')));
+  const html = await get('/');
+  const icons = [...html.matchAll(/<link rel="(?:apple-touch-)?icon" href="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(icons.filter(path => path.startsWith('/favicon.ico')).length, 1);
+  for (const path of ['/medoc.svg', '/medoc-touch.png']) assert.ok(icons.includes(path));
+  for (const path of icons) {
+    const response = await fetch(local + path);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^image\//);
+  }
+});
