@@ -25,10 +25,9 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   icons: {
     icon: [
-      { url: "/favicon.ico" },
-      { url: "/mark-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/medoc.svg", sizes: "any", type: "image/svg+xml" },
     ],
-    apple: "/mark-180.png",
+    apple: "/medoc-touch.png",
   },
   category: "Healthcare",
   applicationName: "MedocBills",

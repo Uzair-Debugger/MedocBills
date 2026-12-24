@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/src/constants/seo";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -7,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/private/"],
     },
-    sitemap: "https://www.medocbills.com/sitemap.xml",
+    sitemap: SITE_CONFIG.url + "/sitemap.xml",
   };
 }

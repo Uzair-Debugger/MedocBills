@@ -211,3 +211,39 @@ html { scroll-padding-top: 98px }
 .guide-copy section { margin-block: 36px }
 .public .guide-copy h2 { font-size: clamp(28px, 3vw, 38px) }
 .guide-copy .lead { max-width: 65ch; margin-bottom: 0 }
+
+/* The pulse is centered on the chestpiece in the original wordmark. */
+.brand { position: relative }
+.brand::after {
+  content: ""; pointer-events: none; position: absolute; left: 97.65%; top: 43.5%;
+  width: 5%; aspect-ratio: 1; border: 2px solid var(--sea); border-radius: 50%;
+  opacity: 0; transform: translate(-50%, -50%);
+}
+.foot .brand::after { border-color: #f4b496 }
+@keyframes chestpiece-pulse {
+  0% { opacity: .95; transform: translate(-50%, -50%) scale(.45) }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.25) }
+}
+@keyframes enter-section {
+  from { transform: translateY(14px) }
+  to { transform: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand::after { animation: chestpiece-pulse .85s ease-out .25s 2 }
+  .brand:is(:hover,:focus-visible)::after { animation: chestpiece-pulse .75s ease-out 3 }
+  .brand img { transition: transform .3s ease; transform-origin: 97.65% 43.5% }
+  .brand:is(:hover,:focus-visible) img { transform: scale(1.025) }
+  .hero-copy h1,.intro h1,.detail h1,.guide-copy h1,.admin-intro h1 { animation: enter-section .55s ease-out }
+  .hero-copy .lead,.hero-copy .actions { animation: enter-section .55s ease-out .12s backwards }
+  .hero-copy .actions { animation-delay: .22s }
+  .service-card,.admin-cards a,.practice-options button { transition: transform .22s ease, background-color .2s, border-color .2s }
+  :is(.service-card,.admin-cards a,.practice-options button):is(:hover,:focus-visible) { transform: translateY(-4px) }
+  .service-card:is(:hover,:focus-visible) span svg:first-child { transform: rotate(-7deg) scale(1.12) }
+  @supports (animation-timeline: view()) {
+    .service-grid > li,.practice-fit,.steps li,.guide-copy section {
+      animation: enter-section linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
