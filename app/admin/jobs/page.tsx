@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import JobPost from '@/src/components/dashboard/JobPost';
 import { CustomButton } from '@/src/components/layout';
-import { RefreshCcwIcon } from 'lucide-react';
+import { Plus, RefreshCcwIcon } from 'lucide-react';
 import { JobStatus, jobSchema } from '@/src/types/types';
 
 function statusClasses(status: JobStatus) {
-    if (status === 'OPEN') return 'bg-teal-50 text-secondary';
+    if (status === 'OPEN') return 'bg-green-50 text-green-800';
     if (status === 'CLOSED') return 'bg-red-50 text-red-700';
     return 'bg-amber-50 text-amber-700';
 }
@@ -62,18 +62,18 @@ export default function JobsPage() {
     return (
         <main className="min-h-screen bg-gray-50">
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-                <section className="relative overflow-hidden rounded-2xl bg-primary px-6 py-8 text-white shadow-lg sm:px-8">
+                <section className="admin-intro">
                     <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-100">Recruitment workspace</p>
+                            <p className="text-sm font-semibold uppercase tracking-[0.2em] ">Recruitment workspace</p>
                             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Job posts</h1>
-                            <p className="mt-2 max-w-xl text-sm leading-6 text-white/80">Create, publish, and keep track of your healthcare opportunities.</p>
+                            <p className="mt-2 max-w-xl text-sm leading-6 ">Create, publish, and keep track of your healthcare opportunities.</p>
                         </div>
                         <CustomButton onClick={() => setPostNewJob(true)} className="bg-secondary-accent text-white hover:bg-secondary">
-                            + Add New Job
+                            <Plus size={18} aria-hidden /> Add new job
                         </CustomButton>
                     </div>
-                    <div className="absolute -right-12 -top-20 h-56 w-56 rounded-full border-[24px] border-white/10" aria-hidden="true" />
+
                 </section>
 
                 <div className="mt-8 flex items-center justify-between">
@@ -81,7 +81,7 @@ export default function JobsPage() {
                         <h2 className="text-xl font-bold text-gray-900">Your listings</h2>
                         <p className="mt-1 text-sm text-gray-500">{jobs.length} {jobs.length === 1 ? 'listing' : 'listings'} in your workspace</p>
                     </div>
-                    <button type="button" onClick={() => void getJobs()} className=" text-sm font-semibold text-secondary transition hover:text-primary"><RefreshCcwIcon size={20} /></button>
+                    <button type="button" onClick={() => void getJobs()} aria-label="Refresh job posts" className="text-sm font-semibold text-secondary transition hover:text-primary"><RefreshCcwIcon size={20} /></button>
                 </div>
 
                 {isLoading ? (

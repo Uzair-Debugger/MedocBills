@@ -1,0 +1,45 @@
+.workspace { background: var(--ivory); color: var(--ink); min-height: 100dvh; font-family: var(--font-poppins), sans-serif }
+.workspace header { background: var(--paper); border-bottom: 1px solid var(--line) }
+.workspace header .row { padding-block: 22px }
+.workspace nav,.staff-actions,.staff-actions > *,.workspace nav a { display: flex; align-items: center; gap: 10px }
+.workspace nav { flex-wrap: wrap; gap: 8px; padding-bottom: 18px }
+.workspace nav a,.staff-actions > * { font-weight: 500; font-size: 14px; min-height: 44px; padding: 10px 17px; border-radius: 30px }
+.workspace nav a:hover,.staff-actions > *:hover { background: var(--wash) }
+.workspace nav a[aria-current],.staff-actions button { background: var(--color-primary); color: white }
+.staff-actions button:hover { background: var(--color-primary-dark) }
+.workspace :is(button,select) { cursor: pointer }
+.workspace :is(button,select):disabled { cursor: wait; opacity: .65 }
+.workspace :is(a,button,select,input,textarea):focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; box-shadow: 0 0 0 3px white }
+.workspace main { background: transparent; min-height: auto }
+.workspace main > div:first-child { width: min(1216px, 100% - 2 * var(--gutter)); padding: 46px 0 72px }
+.admin-intro { padding-bottom: 32px; border-bottom: 1px solid var(--line) }
+.admin-intro p:first-child { font-size: 12px; color: var(--sea); letter-spacing: .14em; text-transform: uppercase; font-weight: 600 }
+.admin-intro p:last-child,.admin-cards p { color: var(--copy); font-size: 15px; line-height: 1.65 }
+.workspace h1,.workspace h2 { font-family: var(--editorial), Georgia, serif; color: var(--ink); letter-spacing: -.04em; font-weight: 450; line-height: 1.15 }
+.workspace h1 { font-size: clamp(38px,4vw,60px); margin: 8px 0 12px }
+.workspace h2 { font-size: clamp(26px,2vw,32px) }
+.admin-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; margin-top: 32px }
+.admin-cards a,.workspace :is(article, form.mt-8, .overflow-x-auto) { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: none }
+.admin-cards a { padding: clamp(22px,2.5vw,36px); color: var(--sea) }
+.admin-cards a:hover { border-color: var(--sea); background: white }
+.admin-cards h2 { margin: 26px 0 8px }
+.workspace main .text-gray-400,.workspace main .text-gray-500,.workspace thead { color: var(--copy) }
+.workspace main :is(button.bg-primary,button.bg-secondary-accent) { background: var(--color-primary); color: white; border-radius: 40px; min-height: 44px; padding-inline: 20px; flex-shrink: 0 }
+.workspace main :is(button.bg-primary,button.bg-secondary-accent):hover { background: var(--color-primary-dark) }
+.workspace main button[aria-label^="Refresh"] { padding: 12px; background: var(--wash); border-radius: 50% }
+.workspace :is(select,input,textarea) { border-color: #ab988b; background: white }
+.workspace thead { background: var(--wash) }
+.workspace td { overflow-wrap: anywhere; max-width: 28ch }
+.workspace tbody tr:hover { background: var(--ivory) }
+.workspace dialog { margin: auto; background: transparent; overflow: visible; width: min(42rem, 100% - 28px) }
+.workspace dialog::backdrop { background: #30191066; backdrop-filter: blur(4px) }
+.workspace .admin-intro svg { display: inline; margin-right: 6px }
+@media(max-width:760px) {
+  .workspace header .row { gap: 8px; padding-block: 16px }
+  .staff-actions a { display: none }
+  .workspace nav { gap: 4px 6px }
+  .workspace nav a,.staff-actions button { font-size: 13px; padding: 8px 10px; gap: 6px }
+  .admin-cards { grid-template-columns: 1fr }
+  .workspace main > div:first-child { padding-top: 28px }
+  .workspace main div.flex.justify-between { flex-wrap: wrap; gap: 10px }
+}

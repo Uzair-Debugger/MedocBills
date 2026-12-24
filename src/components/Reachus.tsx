@@ -1,7 +1,11 @@
+"use client";
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { useState, ChangeEvent, FormEvent } from 'react';
+import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
 import { CustomButton, Typography } from './layout';
 import { RequestFormData } from '../constants/schema';
+import { SITE_CONFIG } from '../constants/seo';
 import { services_reachus, states } from '../constants/data';
 
 const RequestCallBackForm = () => {
@@ -13,13 +17,13 @@ const RequestCallBackForm = () => {
     state: '',
     date: '',
     message: '',
-    notRobot: false,
   });
+  const sendInquiry = useInquiry();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value, type, checked } = e.target as HTMLInputElement;
-    setFormData((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -37,15 +41,9 @@ const RequestCallBackForm = () => {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, preferredDate: formData.date }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
+      await sendInquiry({ ...formData, preferredDate: formData.date });
       toast.success('Message sent successfully!', { className: 'bg-green-50 text-green-700 border-green-200' });
-      setFormData({ name: '', email: '', phone: '', service: '', state: '', date: '', message: '', notRobot: false });
+      setFormData({ name: '', email: '', phone: '', service: '', state: '', date: '', message: '' });
     } catch (submitError) {
       toast.error(submitError instanceof Error ? submitError.message : 'Unable to send your message.', { className: 'bg-red-50 text-red-700 border-red-200' });
     } finally {
@@ -54,17 +52,17 @@ const RequestCallBackForm = () => {
   };
 
   return (
-    <section aria-labelledby="request-callback-heading" className="min-h-screen bg-white font-sans text-gray-800 my-5">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+    <section aria-labelledby="request-callback-heading" className="wrap block-space callback">
+      <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-2xl">
         {/* Left Side - Form */}
-        <div className="bg-brand-blue p-8 md:p-12 lg:p-16">
-          <Typography as="h1" id="request-callback-heading" variant="h1" className="text-white mb-10">
-            Request For A Call Back
+        <div className="bg-secondary-dark p-6 md:p-10">
+          <Typography as="h2" id="request-callback-heading" variant="h1" className="text-white mb-10">
+            Request a callback
           </Typography>
           <form aria-label="Contact us form" onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="flex flex-col">
-                <label htmlFor="name" className="sr-only">Name</label>
+                <label htmlFor="name" className="text-white text-sm mb-2">Name</label>
                 <input
                   id="name"
                   name="name"
@@ -72,13 +70,13 @@ const RequestCallBackForm = () => {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Name"
-                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus:outline-none"
+                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   required
                 />
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="email" className="sr-only">Email Address</label>
+                <label htmlFor="email" className="text-white text-sm mb-2">Email Address</label>
                 <input
                   id="email"
                   name="email"
@@ -86,13 +84,13 @@ const RequestCallBackForm = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Email Address"
-                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus:outline-none"
+                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   required
                 />
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="phone" className="sr-only">Phone Number</label>
+                <label htmlFor="phone" className="text-white text-sm mb-2">Phone Number</label>
                 <input
                   id="phone"
                   name="phone"
@@ -100,13 +98,13 @@ const RequestCallBackForm = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Phone No."
-                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus:outline-none"
+                  className="w-full bg-white border border-white rounded-md px-4 py-3 text-gray-800 placeholder-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   required
                 />
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="service" className="sr-only">Service</label>
+                <label htmlFor="service" className="text-white text-sm mb-2">Service</label>
                 <select
                   id="service"
                   name="service"
@@ -123,7 +121,7 @@ const RequestCallBackForm = () => {
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="state" className="sr-only">State</label>
+                <label htmlFor="state" className="text-white text-sm mb-2">State</label>
                 <select
                   id="state"
                   name="state"
@@ -140,7 +138,7 @@ const RequestCallBackForm = () => {
               </div>
 
               <div className="flex flex-col">
-                <label htmlFor="date" className="sr-only">Preferred Date</label>
+                <label htmlFor="date" className="block text-white">Preferred callback date (subject to confirmation)</label>
                 <input
                   id="date"
                   name="date"
@@ -154,7 +152,8 @@ const RequestCallBackForm = () => {
             </div>
 
             <div className="flex flex-col">
-              <label htmlFor="message" className="sr-only">Message</label>
+              <label htmlFor="message" className="text-white text-sm mb-2">Message</label>
+              <p className="text-sm text-white">Business inquiries only. Do not include patient or claim details.</p>
               <textarea
                 id="message"
                 name="message"
@@ -162,56 +161,39 @@ const RequestCallBackForm = () => {
                 onChange={handleChange}
                 rows={5}
                 placeholder="Message"
-                className="w-full bg-white border border-white rounded-md px-4 py-4 text-gray-800 placeholder-gray-500 focus:outline-none resize-none"
+                className="w-full bg-white border border-white rounded-md px-4 py-4 text-gray-800 placeholder-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white resize-none"
                 required
               />
-            </div>
-
-            {/* Simulated reCAPTCHA */}
-            <div role="group" aria-label="I'm not a robot checkbox" className="flex h-16 w-full items-center justify-between rounded border border-gray-300 bg-white p-2 shadow-sm sm:w-[300px]">
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="notRobot"
-                  name="notRobot"
-                  checked={formData.notRobot}
-                  onChange={handleChange}
-                  className="h-6 w-6 rounded-sm border-2 border-gray-300"
-                />
-                <label htmlFor="notRobot" className="text-sm text-gray-600">
-                  I&apos;m not a robot
-                </label>
-              </div>
             </div>
 
             <CustomButton
               type="submit"
               variant="outline"
               disabled={isSubmitting}
-              className="w-full text-brand-blue font-bold py-3 rounded-md hover:bg-gray-100"
+              className="w-full bg-white border-white text-primary font-bold py-3 rounded-md hover:bg-gray-100"
             >
-              {isSubmitting ? 'Sending...' : 'Submit Now'}
+              {isSubmitting ? 'Sending...' : 'Request a callback'}
             </CustomButton>
           </form>
         </div>
 
-        {/* Right Side - Reach Us + Map */}
-        <div className="bg-white p-8 md:p-12 flex flex-col">
-          <h2 className="text-3xl font-bold text-text-dark mb-8 underline decoration-brand-blue decoration-4 underline-offset-8">
-            Reach Us
+        {/* Right Side - Contact MedocBills + Map */}
+        <div className="tint p-6 md:p-10 flex flex-col">
+          <h2 className="mb-8">
+            Contact MedocBills
           </h2>
 
-          <div className="space-y-6 mb-8 text-lg">
+          <div className="space-y-5 mb-8">
             <p className="flex items-center gap-3">
-              <span className="text-brand-blue text-2xl" aria-hidden="true">📞</span>
-              <span className="font-medium">(201) 371-3521</span>
+              <Phone size={20} aria-hidden className="shrink-0 text-secondary-dark" />
+              <a href={SITE_CONFIG.contact.phoneE164} className="font-medium underline">{SITE_CONFIG.contact.phoneDisplay}</a>
             </p>
             <p className="flex items-center gap-3">
-              <span className="text-brand-blue text-2xl" aria-hidden="true">✉️</span>
-              <span className="font-medium">info@medocbills.com</span>
+              <Mail size={20} aria-hidden className="shrink-0 text-secondary-dark" />
+              <a href={`mailto:${SITE_CONFIG.contact.email}`} className="font-medium underline break-all">{SITE_CONFIG.contact.email}</a>
             </p>
             <p className="flex items-center gap-3">
-              <span className="text-brand-blue text-2xl" aria-hidden="true">📍</span>
+              <MapPin size={20} aria-hidden className="shrink-0 text-secondary-dark" />
               <span className="font-medium">
                 835 Wilshire Blvd, Ste 500 #513, Los Angeles, CA 90017
               </span>
@@ -219,7 +201,7 @@ const RequestCallBackForm = () => {
           </div>
 
           {/* Google Map - lazy loaded */}
-          <div className="flex-1 min-h-96 rounded-lg overflow-hidden shadow-lg">
+          <div className="flex-1 min-h-64 rounded-lg overflow-hidden shadow-lg">
             <iframe
               title="MedocBills Office Location"
               src="https://maps.google.com/maps?width=100%25&height=450&hl=en&q=835%20Wilshire%20Blvd%20Ste%20500%20%23513%20Los%20Angeles%20CA%2090017&t=&z=15&ie=UTF8&iwloc=B&output=embed"

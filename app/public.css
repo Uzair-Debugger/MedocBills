@@ -1,0 +1,213 @@
+:root {
+  --ivory: #fbf7ee;
+  --paper: #fffdfa;
+  --ink: #382525;
+  --copy: #60534c;
+  --line: #e2d9cc;
+  --wash: #f6efe5;
+  --sea: #853b38;
+  --gutter: clamp(20px, 6vw, 88px);
+  --section: clamp(48px, 6.4vw, 96px);
+  --radius: 18px;
+}
+html { scroll-padding-top: 98px }
+.wrap { width: min(1216px, 100% - 2 * var(--gutter)); margin-inline: auto }
+.public, .mast, .foot { font-family: var(--font-poppins), sans-serif; color: var(--ink); font-size: 16px; line-height: 1.65 }
+.public *, .mast *, .foot * { min-width: 0 }
+.skip { position: fixed; z-index: 80; top: 8px; left: 10px; transform: translateY(-140%); padding: 12px; background: var(--paper) }
+.skip:focus { transform: none }
+:where(.public,.foot,.mast) :is(a,button,summary,input,textarea,select):focus-visible, .skip:focus {
+  outline: 3px solid #904944; outline-offset: 3px; box-shadow: 0 0 0 3px white;
+}
+:is(.mast,.public,.foot) :is(a,button,summary) { transition: background-color .16s, color .16s, border-color .16s; cursor: pointer }
+.public :is(h1,h2), .public .example p:last-child {
+  font-family: var(--editorial), Georgia, serif;
+  font-weight: 420; line-height: 1.09; letter-spacing: -.045em; text-wrap: balance;
+}
+.public { background: var(--ivory) }
+.public h1 { font-size: clamp(40px, 4.65vw, 68px) }
+.public h2 { font-size: clamp(32px, 3.45vw, 50px) }
+.public h3 { font-size: 20px; line-height: 1.35; font-weight: 600; letter-spacing: -.03em }
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--sea); font: 600 12px/1.5 var(--font-poppins), sans-serif; text-transform: uppercase; letter-spacing: .13em }
+.eyebrow::before { content: ""; width: 30px; height: 2px; background: currentColor; flex: none }
+.lead { font-size: clamp(16px, 1.35vw, 19px); max-width: 50ch; color: var(--copy); margin: 24px 0 30px; text-wrap: pretty }
+.block-space { padding-block: var(--section) }
+.tint, .intro, .detail { background: var(--wash) }
+.split,.pair,.contact-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(36px,6vw,102px); align-items: center }
+.row,.actions,.bottom { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; justify-content: space-between }
+.actions { justify-content: flex-start }
+.text-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; color: var(--sea); text-decoration: underline; text-decoration-color: #c49e95; text-underline-offset: 6px; padding-block: 8px }
+.text-link:hover,.desktop-links a:hover,.mast a[aria-current],.mast button:hover { color: var(--color-primary) }
+.consult { background: var(--color-primary); color: white; font-size: 15px; font-weight: 500; padding: 14px 22px; border-radius: 999px }
+.consult:hover { background: var(--color-primary-dark) }
+
+/* Shared navigation */
+.mast { position: sticky; top: 0; z-index: 50; background: var(--ivory); border-bottom: 1px solid var(--line) }
+.mast nav,.desktop-links,.desktop-actions,.brand,.call,.catalog-menu button { display: flex; align-items: center }
+.mast nav { justify-content: space-between; min-height: 86px; gap: 20px; position: relative }
+.brand { width: min(220px, 62vw); max-width: 100%; flex-shrink: 0 }
+.brand img { width: 100%; height: auto }
+.desktop-links,.desktop-actions { gap: clamp(16px,1.9vw,32px); font-size: 14px; font-weight: 500 }
+.desktop-links > a,.catalog-menu button { padding-block: 14px }
+.catalog-menu { position: relative }
+.catalog-menu button,.call { gap: 7px }
+#catalog,#mobile-menu { position: absolute; background: white; padding: 18px; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 40px #38252517; max-height: 74dvh; overflow: auto }
+#catalog { width: min(550px, 70vw); top: 100%; left: -20px }
+#catalog:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr }
+#catalog a,#mobile-menu a:not(.consult) { padding: 11px 12px; border-radius: 6px }
+#catalog a:first-child { grid-column: 1/-1; font-weight: 600; color: var(--color-primary) }
+#catalog a:hover,#mobile-menu a:not(.consult):hover { background: var(--wash) }
+#mobile-menu { top: 100%; width: 100%; left: 0 }
+#mobile-menu a { display: flex }
+.nav-toggle { display: none; min-height: 44px; min-width: 44px }
+
+/* Mastheads and service directory */
+.intro { padding-block: clamp(44px,5vw,80px) }
+.intro-photo { width: 100%; aspect-ratio: 1.35; object-fit: cover; border-radius: var(--radius) }
+.home-hero { border-bottom: 1px solid var(--line) }
+.home-hero .split { grid-template-columns: 52fr 48fr; gap: 0; align-items: stretch }
+.hero-copy { align-self: center; padding: clamp(54px,5.6vw,110px) 3vw clamp(54px,5.6vw,110px) max(var(--gutter), (100vw - 1216px)/2) }
+.home-hero h1 { font-size: clamp(46px,5.4vw,80px); line-height: 1.04; text-wrap: initial; margin-top: 22px }
+.home-hero em { color: var(--sea); font-weight: 420 }
+.home-hero .lead { max-width: 44ch }
+.portrait { position: relative; overflow: hidden }
+.portrait img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40% }
+.practice-fit { text-align: center; padding-block: clamp(36px,4vw,66px) }
+.practice-fit .eyebrow { justify-content: center }
+:is(.home-hero,.practice-fit) .eyebrow::before { display: none }
+.practice-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px auto 22px }
+.practice-options button { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #b7a395; padding: 12px 20px; border-radius: 999px; font-size: 15px }
+.practice-options button:hover { border-color: var(--sea) }
+.practice-options button[aria-pressed=true] { background: var(--color-primary-deep); border-color: var(--color-primary-deep); color: white }
+#practice-advice { max-width: 60ch; margin-inline: auto; color: var(--copy) }
+#practice-advice p { margin-bottom: 8px }
+.directory { border-top: 1px solid var(--line) }
+.service-grid,.columns { margin-top: 36px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px }
+.service-grid:has(li:nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.service-card { display: block; height: 100%; padding: clamp(22px,2.25vw,34px); border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper) }
+.service-card:hover { background: var(--wash); border-color: #a7796b }
+.service-card span { color: var(--sea); margin-bottom: 28px }
+.service-card:hover svg:last-child { color: var(--color-primary) }
+.service-card p,.columns p,.pair p,.prose-copy p,.questions p { color: var(--copy); margin-top: 12px; line-height: 1.75 }
+.service-card p { font-size: 15px }
+.specialties { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px }
+.specialties li { padding-block: 14px; border-bottom: 1px solid #dbccbf; font-weight: 500 }
+.columns { gap: 36px }
+.columns > div { border-top: 2px solid var(--sea); padding-top: 22px }
+.columns .text-link, .prose-copy .text-link { margin-top: 14px }
+.questions details { border-top: 1px solid #d3c2b7; padding-block: 18px }
+.questions details:last-child { border-bottom: 1px solid #d3c2b7 }
+.questions summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 500 }
+.questions summary::after { content: "+"; font-size: 24px; color: var(--sea) }
+.questions [open] summary::after { content: "−" }
+.questions summary::-webkit-details-marker { display: none }
+
+/* Service details */
+.crumbs ol { display: flex; flex-wrap: wrap; font-size: 14px; gap: 8px; color: var(--copy); padding: 26px 0 44px }
+.crumbs li+li::before { content: '/'; margin-right: 8px }
+.crumbs a { color: var(--sea); text-decoration: underline }
+.detail,.job-page { padding-bottom: var(--section) }
+.detail .split { grid-template-columns: 1.25fr 1fr }
+.example { padding: clamp(26px,4vw,56px); border-radius: var(--radius); background: white; border-left: 4px solid var(--sea) }
+.public .example p:last-child { font-size: clamp(24px,2.1vw,32px); line-height: 1.33; letter-spacing: -.025em }
+.steps { counter-reset: work }
+.steps li { position: relative; padding: 22px 0 22px 54px; border-top: 1px solid #daccc0; color: var(--copy) }
+.steps li::before { counter-increment: work; content: counter(work,decimal-leading-zero); position: absolute; left: 0; color: var(--sea); font-weight: 600 }
+.steps strong { display: block; margin-bottom: 5px; color: var(--ink) }
+.pair { align-items: start }
+.public .pair h2,.public .form-sheet h2 { font-size: clamp(27px,2.4vw,36px) }
+.closing { background: var(--wash); padding-block: 58px }
+.closing h2 { max-width: 25ch }
+
+/* Forms */
+.contact-layout { align-items: start; grid-template-columns: .85fr 1.15fr }
+.contact-list li { display: flex; align-items: flex-start; gap: 16px; max-width: 34ch; margin-top: 24px }
+.contact-list strong { display: block; font-weight: 500; font-size: 14px; margin-bottom: 3px }
+.contact-list svg { flex: none; margin-top: 3px; color: var(--sea) }
+.contact-list a { text-decoration: underline; text-underline-offset: 4px }
+.form-sheet { background: white; border-radius: var(--radius); border: 1px solid var(--line); padding: clamp(22px,3vw,46px) }
+.form-sheet :is(input,textarea,select) { border: 1px solid #a68e82; border-radius: 8px; font-size: 16px }
+.form-sheet #countryCode { padding-inline: 6px; font-size: 14px; margin-right: 6px; flex-shrink: 0 }
+.form-sheet label { letter-spacing: normal; text-transform: none; font-size: 14px; font-weight: 500 }
+.callback h2 { font-size: clamp(30px,3vw,40px); text-decoration: none }
+.callback iframe { min-height: 260px }
+.callback button,.form-sheet button,.foot form button { min-height: 48px }
+.job-page article { overflow-wrap: anywhere }
+.job-page h1 { font-size: clamp(36px,4vw,54px) }
+
+/* Footer */
+.foot { background: var(--ink); color: #fbf7ee; font-size: 14px; overflow-wrap: anywhere }
+.foot-grid { display: grid; grid-template-columns: 1.12fr .7fr 1fr 1.25fr; gap: 40px; padding-block: 64px 32px }
+.foot h2 { font-size: 17px; font-weight: 600; margin-bottom: 18px }
+.foot nav a,.foot address a { display: block; padding-block: 5px }
+.foot address { margin: 18px 0; font-style: normal }
+.foot address p { margin-top: 12px }
+.foot a:hover,.foot button:hover { text-decoration: underline }
+.foot .input { font-size: 16px; background: #fff; color: var(--ink) }
+.foot textarea { margin-top: 8px; height: 92px }
+.foot form button { background: #f9e1cd; color: var(--ink) }
+.bottom { border-top: 1px solid #ffffff40; padding-block: 26px; font-size: 13px }
+
+@media (max-width: 1230px) { .desktop-actions .call { display: none } }
+@media (max-width: 1050px) {
+  .desktop-links,.desktop-actions { display: none }
+  .nav-toggle { display: grid; place-items: center }
+  .mast nav { min-height: 72px }
+  .service-grid,.foot-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .columns { gap: 20px }
+}
+@media (max-width: 899px) {
+  .split,.home-hero .split,.detail .split,.contact-layout,.columns { grid-template-columns: 1fr; gap: 32px }
+  .home-hero .split { gap: 0 }
+  .hero-copy { padding: 44px var(--gutter) }
+  .portrait { aspect-ratio: 1.6 }
+  .intro-photo { aspect-ratio: 1.6; object-position: center 38% }
+  .home-hero h1 { font-size: clamp(36px,11vw,60px) }
+  .home-hero .lead { margin-block: 20px }
+  .intro-photo { max-height: 340px }
+  .lead { max-width: 62ch }
+  .block-space.split { align-items: start }
+}
+@media (max-width: 640px) {
+  .foot-grid,.service-grid,.service-grid:has(li:nth-child(2):last-child),.pair { grid-template-columns: 1fr }
+  .service-grid { gap: 14px; margin-top: 24px }
+  .row,.actions { gap: 14px }
+  .portrait { aspect-ratio: 1.25 }
+  .practice-options { gap: 8px }
+  .practice-options button { padding: 10px 12px; font-size: 13px; gap: 6px }
+  .consult { font-size: 14px; padding-inline: 16px }
+  .eyebrow { font-size: 10px; letter-spacing: .1em; gap: 8px }
+  .eyebrow::before { width: 20px }
+  .specialties { font-size: 14px; overflow-wrap: anywhere }
+  .foot-grid { gap: 30px; padding-block: 40px 10px }
+  .callback label { line-height: 1.5 }
+  .crumbs ol { padding-bottom: 28px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.mast,.public,.foot) * { transition: none !important; animation: none !important }
+}
+
+/* Small feedback cues remain optional. Nothing waits for animation to become usable. */
+@keyframes reveal-copy { from { opacity: .45; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@keyframes turn-icon { from { transform: rotate(-24deg) scale(.84) } to { transform: none } }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait img { transition: transform .65s ease-out }
+  .portrait:hover img { transform: scale(1.025) }
+  .consult svg,.text-link svg,.service-card svg,.catalog-menu svg,.admin-cards svg { transition: transform .2s ease-out }
+  .catalog-menu button[aria-expanded=true] svg { transform: rotate(180deg) }
+  .consult:hover svg,.service-card:hover svg:last-child,.admin-cards a:hover svg:last-child { transform: translate(3px,-3px) }
+  .text-link:hover svg { transform: translateX(4px) }
+  .service-card:hover svg:first-child { transform: scale(1.1) }
+  #practice-advice > div, .questions details[open] p, .workspace dialog[open], #catalog:not([hidden]), #mobile-menu:not([hidden]) { animation: reveal-copy .22s ease-out }
+  .practice-options [aria-pressed=true] svg,.workspace [aria-current] svg { animation: turn-icon .25s ease-out }
+  .workspace button[aria-label^="Refresh"]:active svg { transform: rotate(120deg) }
+  .workspace button[aria-label^="Refresh"] svg { transition: transform .28s ease }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace *, .workspace *::before, .workspace *::after { animation: none !important; transition: none !important }
+}
+
+.public .guide-copy { max-width: 760px; padding-bottom: 48px; display: flow-root }
+.guide-copy section { margin-block: 36px }
+.public .guide-copy h2 { font-size: clamp(28px, 3vw, 38px) }
+.guide-copy .lead { max-width: 65ch; margin-bottom: 0 }

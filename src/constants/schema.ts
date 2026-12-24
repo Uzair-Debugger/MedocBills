@@ -6,5 +6,4 @@ export interface RequestFormData {
   state: string;
   date: string;
   message: string;
-  notRobot: boolean;
 }

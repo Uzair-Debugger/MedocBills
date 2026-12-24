@@ -1,18 +1,22 @@
 ﻿'use client';
-import Image from 'next/image';
+import { useSession, signOut } from 'next-auth/react';
+import Brand from './Brand';
+import { navItems } from '../constants/data';
+import { services, servicePath } from '../constants/services';
 import { useState, useCallback, ChangeEvent, FormEvent } from 'react';
+import { useInquiry } from '@/src/components/useInquiry';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
-import logo from '../assets/logo.webp';
-import { Container, Typography, CustomButton } from './layout';
-import { IconFromData } from '../helper/IconFromData';
-import { iconBtnBase } from '../theme/classes';
+import { CustomButton } from './layout';
 import { SITE_CONFIG } from '../constants/seo';
 
 export default function Footer() {
+  const { status } = useSession();
+  const { contact, social } = SITE_CONFIG;
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
 
+  const sendInquiry = useInquiry();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = useCallback(async (e: FormEvent) => {
@@ -27,13 +31,7 @@ export default function Footer() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'Footer inquiry', email, message }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
+      await sendInquiry({ name: 'Footer inquiry', email, message });
       toast.success('Message sent successfully!', { className: 'bg-green-50 text-green-700 border-green-200' });
       setEmail('');
       setMessage('');
@@ -42,90 +40,41 @@ export default function Footer() {
     } finally {
       setIsSubmitting(false);
     }
-  }, [email, message]);
+  }, [email, message, sendInquiry]);
 
   return (
-    <footer className="bg-soft-pink text-black py-12">
-      <Container size="lg" className="px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
-
-          {/* Logo Section */}
-          <div className="border-2 border-secondary rounded-lg p-5 text-center">
-            <Image
-              src={logo}
-              alt="MedocBills company logo"
-              className="h-12 w-auto mx-auto mb-4"
-              style={{ width: 'auto', height: 'auto' }}
-              loading="eager"
-              fetchPriority="high"
-              width={182}
-              height={48}
-              priority
-              sizes="182px"
-            />
-
-            <p className="font-light text-sm mb-5">
-              Medocbills helps healthcare providers increase collections,
-              reduce expenses, and streamline workflows.
-            </p>
-
-            <div className="flex justify-center gap-3">
-              <a href={SITE_CONFIG.social.facebook} aria-label="Visit our Facebook page" className={iconBtnBase} target="_blank" rel="noopener noreferrer">
-                <IconFromData name="Facebook" size={18} />
-              </a>
-              <a href={SITE_CONFIG.social.linkedin} aria-label="Visit our LinkedIn page" className={iconBtnBase} target="_blank" rel="noopener noreferrer">
-                <IconFromData name="Linkedin" size={18} />
-              </a>
-              <a href={SITE_CONFIG.social.youtube} aria-label="Visit our YouTube channel" className={iconBtnBase} target="_blank" rel="noopener noreferrer">
-                <IconFromData name="Youtube" size={18} />
-              </a>
-            </div>
+    <footer className="foot">
+      <div className="wrap">
+        <div className="foot-grid">
+          <div>
+            <Brand inverse />
+            <address>
+              <a href={contact.phoneE164}>{contact.phoneDisplay}</a>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <p>{contact.address.full}</p>
+            </address>
+            <p>Monday – Friday<br />8:30 AM – 5:00 PM</p>
           </div>
-
-          {/* Services */}
-          <nav aria-label="Services">
-            <Typography as="h3" variant="h3" className="mb-4">
-              Proudly Serving
-            </Typography>
-
-            <ul className="space-y-2 text-primary font-light">
-              {[
-                'Private Practices',
-                'Individual Doctor Office',
-                'Clinics & Imaging Centers',
-                'Hospitals',
-                'Healthcare Systems',
-                'Urgent Care Centers',
-                'Emergency Rooms',
-              ].map((item) => (
-                <li key={item}>
-                  <Link href="/services" className="hover:text-secondary transition focus:outline-none focus:ring-1 focus:ring-secondary rounded px-1">
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label="Company">
+            <h2>Company</h2>
+            {navItems.map(item => <Link key={item.path} href={item.path}>{item.label}</Link>)}
+            <Link href="/guides/medical-billing-costs">Billing costs guide</Link>
+            <Link href="/guides/claim-rejection-vs-denial">Rejections vs. denials</Link>
           </nav>
-
-          {/* Business Hours */}
+          <nav aria-label="Billing services">
+            <h2>Services</h2>
+            {services.slice(0, 6).map(item => <Link key={item.slug} href={servicePath(item)}>{item.title}</Link>)}
+            <Link href="/services">All services</Link>
+          </nav>
           <section>
-            <h3 className="text-xl font-bold mb-4">Business Hours</h3>
-
-            <p><strong>Monday – Friday:</strong> 8:30 AM – 5:00 PM</p>
-            <p><strong>Saturday & Sunday:</strong> Closed</p>
-          </section>
-
-          {/* Contact */}
-          <section>
-            <h3 className="text-xl font-bold mb-4">Quick Contact</h3>
-
+            <h2>Quick contact</h2>
             <form onSubmit={handleSubmit} className="space-y-4 mb-6">
               <div>
-                <label htmlFor="email" className="sr-only">Email</label>
+                <label htmlFor="footer-email" className="sr-only">Email</label>
                 <input
-                  id="email"
+                  id="footer-email"
                   type="email"
-                  placeholder="Your Email"
+                  placeholder="Work email" autoComplete="email"
                   value={email}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                   required
@@ -134,9 +83,10 @@ export default function Footer() {
               </div>
 
               <div>
-                <label htmlFor="message" className="sr-only">Message</label>
+                <label htmlFor="footer-message" className="sr-only">Message</label>
+                <p className="text-sm text-white">Business inquiries only. Do not include patient or claim details.</p>
                 <textarea
-                  id="message"
+                  id="footer-message"
                   placeholder="Message"
                   value={message}
                   onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setMessage(e.target.value)}
@@ -150,34 +100,20 @@ export default function Footer() {
                 {isSubmitting ? 'Sending...' : 'Send Message'}
               </CustomButton>
             </form>
-
-            <div className="border-t my-6" />
-
-            <address className="not-italic space-y-3 text-sm">
-              <div className="flex gap-2">
-                {/* FIXED: Replaced Phone with IconFromData */}
-                <IconFromData name="Phone" size={18} />
-                <a href="tel:2013713521">201-371-3521</a>
-              </div>
-
-              <div className="flex gap-2">
-                {/* FIXED: Replaced Mail with IconFromData */}
-                <IconFromData name="Mail" size={18} />
-                <a href="mailto:info@medocbills.com">info@medocbills.com</a>
-              </div>
-
-              <div className="flex gap-2">
-                {/* FIXED: Replaced MapPin with IconFromData */}
-                <IconFromData name="MapPin" size={18} />
-                <span>
-                  835 Wilshire Blvd, Ste 500 #513,
-                  Los Angeles, CA 90017
-                </span>
-              </div>
-            </address>
           </section>
         </div>
-      </Container>
+        <div className="bottom">
+          <span>© {new Date().getFullYear()} MedocBills LLC</span>
+          <div className="flex flex-wrap gap-4">
+            {Object.entries(social).map(([name, url]) =>
+              <a key={name} className="capitalize" href={url}>{name}</a>)}
+          </div>
+          {status === 'authenticated' ? <div className="flex gap-4">
+            <a href="/admin">Dashboard</a>
+            <button type="button" onClick={() => signOut({ callbackUrl: '/' })}>Sign out</button>
+          </div> : <Link prefetch={false} href="/api/auth/signin">Admin sign in</Link>}
+        </div>
+      </div>
     </footer>
   );
 }

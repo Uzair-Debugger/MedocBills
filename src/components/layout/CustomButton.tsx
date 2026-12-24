@@ -41,7 +41,7 @@ export function CustomButton({
         fullWidth ? 'w-full' : '',
         roundedFull ? 'rounded-full' : 'rounded-md',
         className,
-        className = 'cursor-pointer'
+        'cursor-pointer'
       )}
     />
   );

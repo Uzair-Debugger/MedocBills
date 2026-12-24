@@ -3,6 +3,7 @@ import { EmailStatus } from '@/src/generated/prisma/enums';
 import { env } from '@/src/lib/env';
 
 type SendEmailInput = {
+  idempotencyKey?: string;
   adminId?: number;
   applicationId?: number;
   recipient: string;
@@ -16,7 +17,7 @@ function escapeHtml(value: string) {
 }
 
 export async function sendEmail(input: SendEmailInput) {
-  const { html, adminId, applicationId, ...history } = input;
+  const { html, idempotencyKey, adminId, applicationId, ...history } = input;
   const historyData = {
     ...history,
     admin_id: adminId,
@@ -31,13 +32,16 @@ export async function sendEmail(input: SendEmailInput) {
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+        ...(idempotencyKey && { 'Idempotency-Key': idempotencyKey }),
+      },
       body: JSON.stringify({ from: env.EMAIL_FROM, to: [input.recipient], subject: input.subject, html }),
     });
 
     if (!response.ok) {
-      const result = await response.text();
-      throw new Error(`Email provider returned ${response.status}: ${result.slice(0, 300)}`);
+      throw new Error(`Email provider returned ${response.status}`);
     }
 
     return prisma.email_history.create({

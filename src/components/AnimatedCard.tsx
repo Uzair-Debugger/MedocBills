@@ -13,10 +13,12 @@ const AnimatedCard = ({ children, delay = 0, direction = 'left', className = '' 
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => setIsVisible(true), delay);
+          observer.disconnect();
+          timer = setTimeout(() => setIsVisible(true), delay);
         }
       },
       { threshold: 0.1, rootMargin: '0px 0px -50px 0px' },
@@ -27,9 +29,8 @@ const AnimatedCard = ({ children, delay = 0, direction = 'left', className = '' 
     }
 
     return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current);
-      }
+      observer.disconnect();
+      clearTimeout(timer);
     };
   }, [delay]);
 
