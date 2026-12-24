@@ -27,6 +27,6 @@ export default function Brand({ inverse = false }: { inverse?: boolean }) {
       </defs>
     </svg>
     <Image src={logo} alt="MedocBills — US Healthcare & IT Solutions"
-      unoptimized loading="eager" style={{ filter: `url(#${id})` }} />
+      sizes="220px" quality={90} loading="eager" style={{ filter: `url(#${id})` }} />
   </Link>;
 }

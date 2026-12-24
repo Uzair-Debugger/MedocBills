@@ -1,3 +1,5 @@
+import SupportChat from "@/src/components/SupportChat";
+import "./support.css";
 import type { Metadata, Viewport } from "next";
 import { Poppins, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
@@ -61,7 +63,7 @@ export default function RootLayout({
             <Footer />
             <JsonLd data={organizationSchema} />
             <JsonLd data={websiteSchema} />
-            <script async src="https://ai-customer-support-agent-nine.vercel.app/chatbot.js" data-owner-id="usp_140281927985791494"></script>
+            <SupportChat />
           </PublicOnly>
         </Providers>
       </body>
