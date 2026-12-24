@@ -47,7 +47,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <Brand />
+            <Brand inverse />
             <address>
               <a href={contact.phoneE164}>{contact.phoneDisplay}</a>
               <a href={`mailto:${contact.email}`}>{contact.email}</a>

@@ -45,8 +45,8 @@ html { scroll-padding-top: 98px }
 .mast { position: sticky; top: 0; z-index: 50; background: var(--ivory); border-bottom: 1px solid var(--line) }
 .mast nav,.desktop-links,.desktop-actions,.brand,.call,.catalog-menu button { display: flex; align-items: center }
 .mast nav { justify-content: space-between; min-height: 86px; gap: 20px; position: relative }
-.brand { gap: 8px; font-size: 26px; font-weight: 600; letter-spacing: -.055em; width: fit-content }
-.brand,.brand svg,.brand span span { color: var(--color-primary) }
+.brand { width: min(220px, 62vw); max-width: 100%; flex-shrink: 0 }
+.brand img { width: 100%; height: auto }
 .desktop-links,.desktop-actions { gap: clamp(16px,1.9vw,32px); font-size: 14px; font-weight: 500 }
 .desktop-links > a,.catalog-menu button { padding-block: 14px }
 .catalog-menu { position: relative }
@@ -138,8 +138,6 @@ html { scroll-padding-top: 98px }
 /* Footer */
 .foot { background: var(--ink); color: #fbf7ee; font-size: 14px; overflow-wrap: anywhere }
 .foot-grid { display: grid; grid-template-columns: 1.12fr .7fr 1fr 1.25fr; gap: 40px; padding-block: 64px 32px }
-.foot .brand { color: white }
-.foot .brand svg,.foot .brand span span { color: #f4b496 }
 .foot h2 { font-size: 17px; font-weight: 600; margin-bottom: 18px }
 .foot nav a,.foot address a { display: block; padding-block: 5px }
 .foot address { margin: 18px 0; font-style: normal }
@@ -174,7 +172,6 @@ html { scroll-padding-top: 98px }
   .foot-grid,.service-grid,.service-grid:has(li:nth-child(2):last-child),.pair { grid-template-columns: 1fr }
   .service-grid { gap: 14px; margin-top: 24px }
   .row,.actions { gap: 14px }
-  .brand { font-size: 23px }
   .portrait { aspect-ratio: 1.25 }
   .practice-options { gap: 8px }
   .practice-options button { padding: 10px 12px; font-size: 13px; gap: 6px }
