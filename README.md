@@ -1,86 +1,65 @@
-# 🏥 MedocBills – Healthcare RCM & Medical Billing Platform
+# MedocBills
 
-**MedocBills** is a modern, SEO-optimized, full-stack web application built for a Healthcare Revenue Cycle Management (RCM) and Medical Billing company. It features a highly animated, accessible public-facing website to attract healthcare clients, alongside a secure, role-based Admin Dashboard to manage job postings, candidate applications, and client inquiries.
+[MedocBills](https://www.medocbills.com/) helps healthcare practices compare medical billing and revenue cycle management (RCM) services, choose which tasks to outsource, and request a quote or consultation.
 
-## Live Demo
+[![MedocBills homepage with the original wordmark, a clinician speaking with a patient, and the practice selector](docs/homepage.jpg)](https://www.medocbills.com/)
 
-- Website: [www.medocbills.com](https://www.medocbills.com)
+## Explore the site
 
-## Preview
+- [Services](https://www.medocbills.com/services) covers ten billing workflows, from benefits verification to denial follow-up. Each service page links to a consultation form with the relevant service selected.
+- [Billing costs](https://www.medocbills.com/guides/medical-billing-costs) and [claim rejections vs. denials](https://www.medocbills.com/guides/claim-rejection-vs-denial) explain common decisions with worked examples.
+- [Careers](https://www.medocbills.com/career) lets candidates search openings, review job details and submit applications.
+- The protected `/admin` dashboard lets staff manage jobs, review applications, check email history and update account settings.
 
-![MedocBills Main Page](public/main.png)
+## Local development
 
-## 🌟 Key Features
+Use Node.js 24, npm and a dedicated PostgreSQL development database. The application uses Next.js 16 App Router, React 19, TypeScript, Tailwind CSS, Prisma and NextAuth.
 
-### 🌐 Public-Facing Website
-- **Dynamic UI & Animations:** Smooth, scroll-triggered animations and interactive carousels powered by Framer Motion.
-- **Service Portfolios:** Dedicated sections for Medical Billing, Coding, Credentialing, and Telehealth Billing.
-- **Careers & Recruitment:** Live job board with real-time search, detailed job views, and a secure application form with resume/cover letter uploads.
-- **Advanced SEO:** Fully optimized with dynamic metadata, `sitemap.xml`, `robots.txt`, and JSON-LD Structured Data (Organization, MedicalBusiness, FAQ, JobPosting) for rich search results.
-- **Interactive Contact Forms:** Service inquiry forms with automated email confirmations via the Resend API.
+1. From the repository root, copy the environment template if you don’t already have a local configuration.
 
-### 🛡️ Admin Dashboard (Protected)
-- **Secure Authentication:** NextAuth.js integration supporting Credentials and GitHub OAuth, with JWT-based session management.
-- **Job Management (CRUD):** Create, edit, and publish job listings with custom deadlines and statuses.
-- **Application Tracking:** Review candidate submissions, view uploaded resumes, and update hiring statuses (Pending, Interview, Selected, etc.).
-- **Email History:** Track all outbound automated emails (application receipts, status updates, inquiry confirmations) and their delivery statuses.
-- **Role-Based Routing:** Middleware-protected `/admin/*` routes ensuring only authorized personnel can access the dashboard.
+   ```sh
+   cp -n .env.example .env
+   ```
 
-## 🛠️ Tech Stack
+2. Fill in the local values described in [the environment template](.env.example). Set the app and NextAuth URLs to `http://localhost:3000`. Use development credentials for GitHub OAuth, S3-compatible document storage and Resend email. Keep secrets out of Git and use synthetic applicant and practice data for testing.
 
-| Category | Technologies |
-| :--- | :--- |
-| **Frontend** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lucide React |
-| **Backend / API** | Next.js Route Handlers, Zod (Schema Validation), Resend (Transactional Email) |
-| **Database & ORM** | PostgreSQL, Prisma ORM |
-| **Authentication** | NextAuth.js (Credentials + GitHub), JWT, Bcrypt |
-| **Cloud Storage** | AWS S3-Compatible API (for secure Resume/Cover Letter uploads) |
-| **SEO & Analytics** | JSON-LD Structured Data, Vercel Analytics, Dynamic OpenGraph/Twitter Cards |
+3. Confirm that `DATABASE_URL` points to your development database. Install dependencies and apply the existing migrations. The install step also generates Prisma Client.
 
-## 🚀 Getting Started
+   ```sh
+   npm ci
+   npx prisma migrate deploy
+   ```
 
-### Prerequisites
-- Node.js 18+ & npm
-- PostgreSQL Database (Local or Cloud like Supabase/Neon)
-- S3-Compatible Storage (e.g., Supabase Storage, AWS S3)
-- Resend API Key (for email delivery)
+4. If you need an admin account and the configured email is absent from the database, run `npx prisma db seed` once. The [seed script](prisma/seed.ts) creates an account using the configured admin credentials.
 
-### 1. Installation
-```bash
-npm install
+5. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
+
+## Verify a change
+
+Run the following from the repository root with the development server stopped.
+
+```sh
+npm run lint
+npm run build
+npm start
 ```
 
-### 2. Environment Variables
-Create a `.env` file in the root directory:
-```env
-# Database
-DATABASE_URL="postgresql://user:password@localhost:5432/medocbills"
+With the production build running locally on port 3000, open a second terminal and run the [test suite](tests).
 
-# NextAuth
-NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="your_super_secret_key"
-GITHUB_ID="your_github_client_id"
-GITHUB_SECRET="your_github_client_secret"
-
-# S3 Storage (Resumes/Cover Letters)
-S3_ENDPOINT="https://your-s3-endpoint.com"
-S3_ACCESS_KEY_ID="your_access_key"
-S3_SECRET_ACCESS_KEY="your_secret_key"
-S3_BUCKET="your_bucket_name"
-
-# Email (Resend)
-RESEND_API_KEY="re_your_resend_api_key"
-EMAIL_FROM="MedocBills <onboarding@resend.dev>"
+```sh
+node --import tsx --test tests/*.test.mjs
 ```
 
-### 3. Database Setup
-```bash
-npx prisma migrate dev --name init
-npx prisma db seed # Seeds the initial Admin user
-```
+The tests cover inquiry handling, sitemap entries, page metadata, structured data, internal links and consultation paths. Use test accounts to check third-party delivery and storage separately.
 
-### 4. Run Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Maintain the site
+
+| Change | Start here |
+| --- | --- |
+| Homepage and shared styles | [Homepage](app/page.tsx) and [public styles](app/public.css) |
+| Logo and navigation | [Brand](src/components/Brand.tsx) and [Navbar](src/components/Navbar.tsx) |
+| Service descriptions and related pages | [Service catalog](src/constants/services.ts) |
+| Search metadata and page discovery | [Metadata](src/lib/metadata.ts), [sitemap](app/sitemap.ts) and [robots rules](app/robots.ts) |
+| Admin workflows and server endpoints | [Admin pages](app/admin) and [API routes](app/api) |
+
+To refresh the preview, capture the public homepage at 1440 × 1100 after the fonts and images load. Replace [docs/homepage.jpg](docs/homepage.jpg) and check the rendered README before committing.
