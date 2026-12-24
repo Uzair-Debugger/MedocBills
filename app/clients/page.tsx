@@ -20,7 +20,7 @@ export default function ClientsPage() {
     <section className="wrap block-space">
       <h2>Find a starting point</h2>
       <div className="columns">
-        <div><h3>Independent practices</h3><p>If your front desk is juggling check-in and claim follow-up, start with the tasks that interrupt appointments.</p>
+        <div><h3>Small and independent practices</h3><p>If your front desk is juggling check-in and claim follow-up, start with the tasks that interrupt appointments.</p>
           <Link href="/services/eligibility-verification" className="text-link">Benefits verification →</Link></div>
         <div><h3>Specialty clinics</h3><p>Map the procedures that require records or authorization and decide who will follow up before a visit.</p>
           <Link href="/services/prior-authorization" className="text-link">Prior authorization →</Link></div>

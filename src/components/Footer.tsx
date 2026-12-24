@@ -58,6 +58,8 @@ export default function Footer() {
           <nav aria-label="Company">
             <h2>Company</h2>
             {navItems.map(item => <Link key={item.path} href={item.path}>{item.label}</Link>)}
+            <Link href="/guides/medical-billing-costs">Billing costs guide</Link>
+            <Link href="/guides/claim-rejection-vs-denial">Rejections vs. denials</Link>
           </nav>
           <nav aria-label="Billing services">
             <h2>Services</h2>

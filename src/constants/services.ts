@@ -2,6 +2,7 @@
 export const services = [
   {
     slug: 'medical-billing', title: 'Medical Billing', stage: 'Claim submission',
+    heading: 'Medical billing and claim submission',
     summary: 'Prepare claims, follow payer responses and reconcile payments so your practice can see which balances still need attention.',
     problem: 'A visit is complete, but the charge is missing from the submission report. Where should your billing team look first?',
     steps: [
@@ -16,6 +17,7 @@ export const services = [
   },
   {
     slug: 'medical-coding', title: 'Medical Coding', stage: 'Documentation',
+    heading: 'Medical coding services for practices',
     summary: 'Review clinical documentation for diagnosis and procedure coding, and flag missing details for your providers before a claim goes out.',
     problem: 'A note describes a procedure but leaves out a detail needed to select the code. A provider query can resolve the gap before submission.',
     steps: [
@@ -60,6 +62,7 @@ export const services = [
   },
   {
     slug: 'prior-authorization', title: 'Prior Authorization', stage: 'Before the visit',
+    heading: 'Prior authorization services',
     summary: 'Track payer requirements, documentation requests and authorization decisions for planned services before the scheduled date.',
     problem: 'A procedure date changes after approval. The authorized dates, facility and number of units may need another review.',
     steps: [
@@ -74,6 +77,7 @@ export const services = [
   },
   {
     slug: 'credentialing', title: 'Medical Credentialing', stage: 'Provider enrollment',
+    heading: 'Provider credentialing and payer enrollment',
     summary: 'Organize provider credentials, track payer enrollment applications and identify missing records before a new clinician starts billing.',
     problem: 'A clinician joins a second practice location. Existing participation may not extend to the new group or service address.',
     steps: [
@@ -88,6 +92,7 @@ export const services = [
   },
   {
     slug: 'patient-billing', title: 'Patient Billing', stage: 'After adjudication',
+    heading: 'Patient billing services for practices',
     summary: 'Review patient balances after insurance processing, explain statement items and direct unresolved payment questions to the right person.',
     problem: 'A statement shows a balance even though a patient paid at check-in. Reconcile the account before requesting another payment.',
     steps: [
@@ -102,6 +107,7 @@ export const services = [
   },
   {
     slug: 'telehealth-billing', title: 'Telehealth Billing', stage: 'Virtual care',
+    heading: 'Telehealth billing services',
     summary: 'Check how a virtual visit was delivered and documented before applying payer rules for telehealth claims.',
     problem: 'A video visit switches to a phone call. Coverage and coding may depend on the actual modality and the date of service.',
     steps: [
@@ -116,6 +122,7 @@ export const services = [
   },
   {
     slug: 'revenue-cycle-management', title: 'Revenue Cycle Management', stage: 'Practice operations',
+    heading: 'Outsourced revenue cycle management',
     summary: 'Connect registration, coding, claim submission and payment follow-up across your practice with clear ownership at each handoff.',
     problem: 'A growing aging report may reflect unposted payments, stalled claims or missing documentation. Separate those causes before assigning more follow-up calls.',
     steps: [
@@ -130,6 +137,7 @@ export const services = [
   },
   {
     slug: 'reporting', title: 'Compliance & Reporting', stage: 'Operational review',
+    heading: 'Medical billing reports and compliance support',
     summary: 'Define reporting responsibilities, review outstanding balances and identify which billing exceptions need action from your practice.',
     problem: 'Two reports show different collections for the same month. Posting dates, refunds and adjustments can change the comparison.',
     steps: [

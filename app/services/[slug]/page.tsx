@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { servicePath, services } from '@/src/constants/services';
 import { organizationSchema, SITE_CONFIG } from '@/src/constants/seo';
@@ -24,6 +25,7 @@ export default async function ServicePage(props: Props) {
   const item = await resolveService(props);
   const name = item.heading ?? item.title;
   const path = servicePath(item);
+  const denial = item.slug === 'denial-management' || item.slug === 'reporting';
   return <main className="public">
     <header className="detail">
       <div className="wrap">
@@ -49,7 +51,10 @@ export default async function ServicePage(props: Props) {
     <section className="tint">
       <div className="wrap block-space pair">
         <div><h2>What to agree on first</h2><p>{item.handoff}</p></div>
-        <div><h2>{item.question}</h2><p>{item.answer}</p></div>
+        <div><h2>{item.question}</h2><p>{item.answer}</p>
+          <Link className="text-link mt-4" href={denial ? '/guides/claim-rejection-vs-denial' : '/guides/medical-billing-costs'}>
+            {denial ? 'Compare claim rejections and denials' : 'Compare medical billing fees'} →
+          </Link></div>
       </div>
     </section>
     <section className="wrap block-space">

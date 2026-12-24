@@ -69,3 +69,19 @@ test('server-rendered landing pages and inquiry paths', async () => {
   }
   assert.deepEqual(linked, new Set(paths));
 });
+
+test('practice guides have matching article data, breadcrumbs and service links', async () => {
+  const guides = Object.keys(pages).filter(path => path.startsWith('/guides/'));
+  assert.equal(guides.length, 2);
+  for (const path of guides) {
+    const html = await get(path);
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1]));
+    const article = schemas.find(item => item['@type'] === 'Article');
+    assert.equal(article.headline, pages[path][0]);
+    assert.equal(article.url, absolute(path));
+    assert.equal(schemas.find(item => item['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, article.url);
+    assert.match(html, /<article>[\s\S]*href="\/services\/[^"]+"[\s\S]*<\/article>/);
+  }
+  assert.equal((await fetch(local + '/guides/unknown')).status, 404);
+});

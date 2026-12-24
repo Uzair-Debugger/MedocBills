@@ -25,7 +25,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="portrait">
-          <Image alt="" src={photo} priority sizes="(min-width: 900px) 48vw, 100vw" />
+          <Image alt="" src={photo} fetchPriority="high" loading="eager" sizes="(min-width: 900px) 48vw, 100vw" />
         </div>
       </div>
     </header>

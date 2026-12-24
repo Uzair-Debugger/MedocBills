@@ -42,7 +42,7 @@ export function Intro({ label, title, text, photo, children }: {
         <p className="lead">{text}</p>
         {children}
       </div>
-      {photo && <Image className="intro-photo" alt="" src={photo} sizes="(min-width: 900px) 43vw, 100vw" priority />}
+      {photo && <Image className="intro-photo" alt="" src={photo} sizes="(min-width: 900px) 43vw, 100vw" fetchPriority="high" loading="eager" />}
     </div>
   </header>;
 }

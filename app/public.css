@@ -209,3 +209,8 @@ html { scroll-padding-top: 98px }
 @media (prefers-reduced-motion: reduce) {
   .workspace *, .workspace *::before, .workspace *::after { animation: none !important; transition: none !important }
 }
+
+.public .guide-copy { max-width: 760px; padding-bottom: 48px; display: flow-root }
+.guide-copy section { margin-block: 36px }
+.public .guide-copy h2 { font-size: clamp(28px, 3vw, 38px) }
+.guide-copy .lead { max-width: 65ch; margin-bottom: 0 }

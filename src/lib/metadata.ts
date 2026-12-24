@@ -3,10 +3,12 @@ import { SITE_CONFIG } from '@/src/constants/seo';
 
 export const pages = {
   '/': ['Medical Billing Services for Practices', 'Explore medical billing support for your practice, from benefits verification and coding to claims, payment posting and denial follow-up.'],
-  '/services': ['Revenue Cycle Management Services', 'Compare billing services by task, including credentialing, coding, eligibility, claim follow-up and patient billing. Choose the support your practice needs.'],
+  '/services': ['Medical Billing and RCM Service Directory', 'Compare billing services by task, including credentialing, coding, eligibility, claim follow-up and patient billing. Choose the support your practice needs.'],
   '/about': ['About MedocBills', 'Learn how MedocBills approaches medical billing, practice communication, outsourced operations and technology support.'],
-  '/clients': ['Medical Billing for Healthcare Systems and Clinics', 'Plan billing responsibilities across locations, from benefit checks to reporting. See an example of how a practice can divide the work.'],
+  '/clients': ['Medical Billing for Small Practices and Clinics', 'Plan billing responsibilities across locations, from benefit checks to reporting. See an example of how a practice can divide the work.'],
   '/contactus': ['Request a Medical Billing Consultation', 'Tell MedocBills about your practice and select a billing service to discuss. Contact the team by phone, email or business inquiry form.'],
+  '/guides/medical-billing-costs': ['How Much Do Medical Billing Companies Charge?', 'Compare percentage, per-claim and monthly billing fees with a worked example. Check minimums, exclusions and transition costs before you sign.'],
+  '/guides/claim-rejection-vs-denial': ['Claim Rejection vs. Denial', 'Find the right response to a rejected or denied claim. Check acknowledgments, remittance reasons and payer deadlines before correcting or appealing.'],
   '/career': ['Medical Billing and RCM Careers', 'Search current MedocBills openings in healthcare billing, coding and operations. Review job requirements and apply online.'],
 } as const;
 

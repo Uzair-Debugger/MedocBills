@@ -4,7 +4,7 @@ import photo from '@/src/assets/editorial/billing.webp';
 
 export default function Services() {
   return <main className="public">
-    <Intro label="Services" title="Revenue cycle management services"
+    <Intro label="Services" title="Medical billing and RCM services"
       text="Find support for a single task or connect the work across your billing cycle. Choose a service to see a sample workflow and the decisions your practice will need to make."
       photo={photo} />
     <section className="wrap block-space">
